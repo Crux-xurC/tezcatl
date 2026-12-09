@@ -12,7 +12,7 @@ The tree skin's `tree ...` command line, read into {cmd, ...args} (pure).
 
 | Part | Does | Does not |
 |---|---|---|
-| the slot list (`list.html?config=slots`, kind `slots`) | shows `tree.json` at the FS root (`{ "slots": [{ "order", "tag", "path" }] }`) in `order`, and **edits it** (`add`, `del`, `order`, `tag`, `update`; keys when alone). `Enter` → `tree.root` | — |
+| the slot list (`list.html?config=slots`, kind `slots`) | shows `~work/tree.json` (`{ "slots": [{ "order", "tag", "path" }] }`) in `order`, and **edits it** (`add`, `del`, `order`, `tag`, `update`; keys when alone). `Enter` → `tree.root` | — |
 | the tree (`panels/resident/tree.html`) | shows the tree, keeps the selected path and posts `tree.selection`; `tree.root` changes the root, `tree.reload` reads again; `Enter` → `code.open` | writing (not even saving on others' behalf) |
 | `code_editor` | edits and saves files (`D-files-in-elixir`); the slot file when you want to check or fix it by hand (`tree edit`) | — |
 | the command line (`code_cmd_in`) + the skin | reads `tree …` (`lib/skin/tree-commands.js`) and **translates** it into operations on its slot list (`list.action`); `edit` opens in `code_editor` | — |
@@ -24,7 +24,8 @@ The tree skin's `tree ...` command line, read into {cmd, ...args} (pure).
   cannot be typed in its filter; in the skin, arguments (path, number, tag) come with the command, so that never arises
 - **An unreadable file is not written**: if it is not JSON or a slot cannot be read, the list and the skin's status say "could not read
   the list" and writing stops; fix it with `tree edit`, back with `tree update`
-- The data's place follows the list rule: `dataFile` in `list_kinds/slots.json` (from the FS root, `tree.json`), not in git
+- The data's place follows the list rule: `dataFile` in `list_kinds/slots.json` — `~work/tree.json` (since 2026-12-01; before, `tree.json` at
+  the FS root: see `D-dictionary`, "Where the data lives"), not in git
 - Windows inside the skin have per-instance suffixes; the skin answers only its own tree, list, `code_editor` and command line
 
 **Commands**: `tree add [<path>]` (none: the directory selected in the tree; refused if not a directory) / `tree del <n>` /

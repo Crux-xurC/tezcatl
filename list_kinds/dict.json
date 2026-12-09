@@ -1,7 +1,7 @@
 {
   "title": "Dictionary",
   "kind": "dict",
-  "dataFile": "dict.json",
+  "dataFile": "~work/dict.json",
   "list": "default",
   "pollMs": 1000,
   "labels": { "empty": "(no words -- yank lines like \"word: note\", then p)" },

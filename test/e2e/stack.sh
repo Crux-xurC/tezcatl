@@ -14,6 +14,9 @@
 #                          root, so a function's place can be opened in a code_editor
 #   fake     :FAKE_XIPE_PORT  fake_xipe.exs (root "fake", mode connect)
 #   chromium :CDP_PORT     headless, remote debugging
+#   witness  :WITNESS_PORT not started here: the relay knows it as the backend /witness (backends.json,
+#                          witness.json, D-xipe-relay) and connects when a page attaches; activity.mjs starts
+#                          and stops witness itself (D-activity)
 #   emacs    :VENT_PORT    only with `stack.sh emacs` (after `up`): the Emacs of
 #                          ../editor/emacs (magit, emacs-vent) on the port the
 #                          relay's vent uplink retries; state, log and cwd in
@@ -42,6 +45,7 @@ RELAY_PORT="${RELAY_PORT:-4101}"
 XIPE_PORT="${XIPE_PORT:-4201}"
 FAKE_XIPE_PORT="${FAKE_XIPE_PORT:-4202}"
 CDP_PORT="${CDP_PORT:-9223}"
+WITNESS_PORT="${WITNESS_PORT:-4501}"
 VENT_PORT="${VENT_PORT:-4099}"   # nothing listens here: the relay's vent uplink just retries
 XIPE_TOTEC_DIR="${XIPE_TOTEC_DIR:-$tz/../xipe_totec}"
 CHROMIUM="${CHROMIUM:-chromium}"
@@ -91,7 +95,7 @@ restart_fake() {
 }
 
 up() {
-  for p in "$PAGES_PORT" "$RELAY_PORT" "$XIPE_PORT" "$FAKE_XIPE_PORT" "$CDP_PORT" $LOCAL_PORTS; do
+  for p in "$PAGES_PORT" "$RELAY_PORT" "$XIPE_PORT" "$FAKE_XIPE_PORT" "$CDP_PORT" "$WITNESS_PORT" $LOCAL_PORTS; do
     if port_open "$p"; then echo "stack.sh: :$p is already in use (stack already up? run: $0 down)" >&2; exit 1; fi
   done
   rm -rf "$E2E_DIR"
@@ -113,6 +117,12 @@ up() {
   "fake": { "mode": "connect", "host": "127.0.0.1", "port": $FAKE_XIPE_PORT } }
 EOF
   local_config
+  # witness as one more backend, beside any of local_config's (backends.json is a list of names)
+  node -e 'const fs = require("fs"), f = process.argv[1]; let l = []; try { l = JSON.parse(fs.readFileSync(f, "utf8")); } catch (_) {}
+    if (!l.includes("witness")) l.push("witness"); fs.writeFileSync(f, JSON.stringify(l) + "\n");' "$E2E_DIR/relay/backends.json"
+  cat >"$E2E_DIR/relay/witness.json" <<EOF
+{ ".": { "mode": "connect", "host": "127.0.0.1", "port": $WITNESS_PORT } }
+EOF
 
   # xipe_totec: a copy, on a copy of its fixture (+ a 4x4 matrix), with evaluated rows
   if [ -d "$XIPE_TOTEC_DIR/lib" ]; then

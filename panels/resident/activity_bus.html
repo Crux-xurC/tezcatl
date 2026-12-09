@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>activity_bus — Tezcatl</title>
+<link rel="stylesheet" href="../../lib/core/fonts.css">
+<style>
+  /* witness's events for this skin's activity panels (lib/activity/activity-bus-page.js). It shows only whether they flow. */
+  :root { --ab-bg: #06100c; --ab-fg: #b8e8d2; --ab-dim: #5c806e; --ab-on: #1cc8ff; --ab-ok: #7fd17f; --ab-ng: #ff7a6b; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--ab-bg); color: var(--ab-fg);
+               font: 12px/1.5 var(--tz-ui-font, monospace); }
+  body { box-sizing: border-box; padding: 3px 8px; display: flex; gap: 1em; align-items: center; white-space: nowrap; }
+  #name { color: var(--ab-on); }
+  #conn.up { color: var(--ab-ok); }
+  #conn.down { color: var(--ab-ng); }
+  #flow { color: var(--ab-dim); }
+  #flow.busy { color: var(--ab-on); }
+  #last { color: var(--ab-dim); overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<span id="name">witness</span>
+<span id="conn">…</span>
+<span id="flow"></span>
+<span id="last"></span>
+<script src="../../lib/core/config.js"></script>
+<script src="../../lib/core/ticket.js"></script>
+<script src="../../lib/core/panel-bus.js"></script>
+<script src="../../lib/core/panel-frame.js"></script>
+<script src="../../lib/xipe/xipe-session.js"></script>
+<script src="../../lib/activity/activity-state.js"></script>
+<script src="../../lib/activity/activity-log.js"></script>
+<script src="../../lib/activity/activity-bus-page.js"></script>
+</body>
+</html>

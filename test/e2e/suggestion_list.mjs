@@ -111,7 +111,8 @@ v = await view(it);
 check(v.src === 'intents' && v.words[0] === 'magit.changed-files', 'the intent ids, in the order of binding_map.json -- ' + v.words[0]);
 await it.close();
 
-const dictFile = path.join(E2E, 'fsroot', 'dict.json');
+const dictFile = path.join(E2E, 'work', 'dict.json');  // ~work/dict.json: the stack's work place
+fs.mkdirSync(path.dirname(dictFile), { recursive: true });
 const before = fs.existsSync(dictFile) ? fs.readFileSync(dictFile) : null;
 const doc = before ? JSON.parse(before) : { lists: {} };
 doc.lists.e2e_suggest = [{ word: 'row/add', note: 'a calc row' }, { word: 'card', note: '' }];

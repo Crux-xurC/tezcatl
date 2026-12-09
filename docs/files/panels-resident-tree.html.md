@@ -7,7 +7,7 @@ The page of tree (file tree).
 ## Notes from verification
 
 **Note** — "multi-root with `tree.json` (`roots`)" in the older notes below was removed: the tree shows a tree and keeps the selected path;
-its root is replaced with `tree.root {path, tag, tree}`. `tree.json` at the FS root holds the tree skin's slots (`{slots: [...]}`,
+its root is replaced with `tree.root {path, tag, tree}`. `~work/tree.json` holds the tree skin's slots (`{slots: [...]}`,
 `list_kinds/slots.json`) — `D-tree-skin`.
 
 ## Selection and revision notes

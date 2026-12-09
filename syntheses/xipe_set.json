@@ -1,0 +1,17 @@
+{
+  "name": "xipe_set",
+  "axis": "h",
+  "ratio": [3, 1],
+  "columns": [
+    [
+      ["xipe_bus", 1, 1, false, { "px": 22, "query": { "backend": "xipe", "root": "." } }],
+      ["xipe_output", 2, 6, false, {}],
+      ["xipe_input", 3, 1, false, {}]
+    ],
+    [
+      ["dict_xipe", 1, 1, false, {}]
+    ]
+  ],
+  "main": "xipe_input",
+  "move": { "out": "xipe_output", "dict": "dict_xipe", "bus": "xipe_bus" }
+}

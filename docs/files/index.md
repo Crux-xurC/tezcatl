@@ -217,7 +217,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 
 | File | What | Decisions |
 |---|---|---|
-| [`lib/list/dict.js`](lib-list-dict.js.md) | Pure logic of the generic dictionary: named lists of {word, note} entries, stored as one JSON doc in a real file via /fs (list kind "dict", list_kinds/dict*.json `dataFile`, default dict.json). | [D-dictionary](lib-list-dict.js.md#d-dictionary) |
+| [`lib/list/dict.js`](lib-list-dict.js.md) | Pure logic of the generic dictionary: named lists of {word, note} entries, stored as one JSON doc in a real file via /fs (list kind "dict", list_kinds/dict*.json `dataFile`, default ~work/dict.json). | [D-dictionary](lib-list-dict.js.md#d-dictionary) |
 | `lib/list/kinds/bookmarks.js` | The list kind "bookmarks": bookmarked paths. |  |
 | `lib/list/kinds/code_windows.js` | The list kind "code_windows": the code_editor open now (code.query); Enter goes there. |  |
 | `lib/list/kinds/commands.js` | The list kind "commands": the palette of tezcatl commands (command/command_map.json). |  |
@@ -229,7 +229,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `lib/list/kinds/panels_and_skins.js` | The list kind "panels_and_skins": the launcher (opens a page of list_kinds/panels_and_skins.json). |  |
 | `lib/list/kinds/problems.js` | The list kind "problems": the diagnostics of the code_editor open now (code.here's diagnostics); Enter goes to the line. |  |
 | `lib/list/kinds/skin_list.js` | The list kind "skin_list": the skins kept by `skin save` (`~work/store/frame-skins.json`), then the ones of files `skin read` finds (`local/skins/`, `skins/`, each named in its `index.json`; a file row marked `[skins/]`) — lines (empty ones), axis, ratios, panels, a panel kept under an old name marked; Enter opens one in a new frame window, M-r reads it into the frame focused last (`skin.read`), Del twice moves a saved one to `~work/old/skins/`. | [D-frame](lib-skin-frame-layout.js.md#d-frame), [D-old-place](lib-core-old-place.js.md#d-old-place) |
-| `lib/list/kinds/slots.js` | The list kind "slots": the tree skin's slots (tree.json). |  |
+| `lib/list/kinds/slots.js` | The list kind "slots": the tree skin's slots (~work/tree.json). |  |
 | `lib/list/kinds/task_list.js` | The list kind "task_list": the task list (D-task-list) -- the rows a task_table cut (`L`) into ~work/books/task_list.json, in its order (the rank). | [D-task-list](lib-task-task-list.js.md#d-task-list) |
 | `lib/list/kinds/w_list.js` | The list kind "w_list": the relay's windows (GET /windows); Enter brings one forward, Del closes it. |  |
 | `lib/list/kinds/db_list.js` | The list kind "db_list": the database windows (GET /sql/windows); Del logs one out (db.exit). | [D-db-session](lib-relay-sql.exs.md#d-db-session) |
@@ -248,6 +248,10 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `lib/citlalpol/citlalpol-log-page.js` | The page script of citlalpol_log: the records as a table, rows only added; p pauses, Enter the record in full. | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus), [D-matrix-shell](lib-xipe-matrix-grid.js.md#d-matrix-shell) |
 | `lib/citlalpol/citlalpol-image.js` | The pure part of citlalpol_image: the glyph from a record's fields (citlalpol.json), its way, packets counted. | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
 | `lib/citlalpol/citlalpol-image-page.js` | The page script of citlalpol_image: records travelling as glyphs between tezcatl, Citlalpol and the Internet. | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
+| [`lib/activity/activity-bus-page.js`](lib-activity-activity-bus-page.js.md) | The page script of activity_bus: the skin's one connection to witness (the relay's /witness); a snapshot on every connection, each event to the skin's activity panels as activity.<kind>. | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
+| `lib/activity/activity-state.js` | The pure part of activity_bus and activity_log: witness's snapshot and events folded into open runs, terminal tails, mirrors, applications; events crossing a snapshot held. | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
+| `lib/activity/activity-log.js` | The pure part of activity_log: the views (runs, terminal, a mirror each) as rows of text. | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
+| `lib/activity/activity-log-page.js` | The page script of activity_log: what witness sends as tables in views (t / T), rows only added, a mirror's reset replacing its table; p pauses. | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
 | `lib/recv/xipe.js` | Xipe Totec as a source of the receiving side (output_target/xipe.json; D-xipe-elsewhere): the lines this skin sent to it outside the dialogue window and their answers (xipe.said). | [D-xipe-elsewhere](lib-xipe-xipe-line.js.md#d-xipe-elsewhere), [D-unified-dock](lib-skin-frame-dock.js.md#d-unified-dock) |
 | `lib/recv/xterm.js` | The xterm panels of the same skin as sources of the receiving side (output_target/xterm.json; D-unified-dock): what each printed, as plain lines (lib/recv/term-text.js) -- to see a terminal that is small or out of sight go on. | [D-unified-dock](lib-skin-frame-dock.js.md#d-unified-dock) |
 | `lib/suggest/dict.js` | The suggestion source "dict" (D-suggestions): one list of the dictionary (D-dictionary; ?list=, else "default"), read from its file through the relay (/fs, the file named by list_kinds/dict.json `dataFile`) and turned into a table when read -- the dictionary stays where people put words (the dict list panel); nothing … | [D-suggestions](lib-skin-suggest.js.md#d-suggestions) |
@@ -283,6 +287,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | [`lib/xipe/xipe-line.js`](lib-xipe-xipe-line.js.md) | Lines typed outside the dialogue window (the dock's destination, a matrix_set's `xipe <line>`), sent to Xipe Totec as the dialogue window sends them; one /xipe connection per root. | [D-xipe-elsewhere](lib-xipe-xipe-line.js.md#d-xipe-elsewhere), [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue) |
 | [`lib/xipe/xipe-session.js`](lib-xipe-xipe-session.js.md) | A persistent client for tezcatl's /xipe relay (lib/relay/xipe_socket.exs), for a skin that keeps one connection open while it lives (the Xipe dialogue window). | [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue), [D-xipe-relay](lib-relay-xipe_socket.exs.md#d-xipe-relay) |
 | `lib/xipe/xipe-transcript.js` | How the Xipe dialogue window's transcript (panels/resident/code_xipe_out.html) renders what went over /xipe. | [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue) |
+| [`lib/xipe/xipe-bus-page.js`](lib-xipe-xipe-bus-page.js.md) | The page of xipe_bus: holds a skin's one /xipe connection and send point for its xipe_input, xipe_output and dict_xipe, and wires the dictionary (the synthesis xipe_set). | [D-xipe-bus](lib-xipe-xipe-bus-page.js.md#d-xipe-bus) |
 
 ## Vendored
 
@@ -299,6 +304,8 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `panels/resident/citlalpol_bus.html` | The page of citlalpol_bus (Citlalpol's records for its skin). | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
 | `panels/resident/citlalpol_image.html` | The page of citlalpol_image (the picture: satellite, Venus with Zoozve on its loop, Earth, their rings). | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
 | `panels/resident/citlalpol_log.html` | The page of citlalpol_log (the records as a table). | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
+| `panels/resident/activity_bus.html` | The page of activity_bus (witness's events for its skin). | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
+| `panels/resident/activity_log.html` | The page of activity_log (what witness sends, as tables). | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
 | `panels/extra/image.html` | The image panel: one picture of the pages (assets/…), fitted to the panel. |  |
 | `panels/extra/clock.html` | The clock. | [D-dock](lib-skin-dock-layout.js.md#d-dock) |
 | `panels/extra/color.html` | The colour panel (panels/extra/color.html, the whole panel turns the colour it is given, with what was asked and what the browser makes of it. |  |
@@ -322,7 +329,8 @@ decisions it takes part in. A record is under this directory; a decision is link
 | [`panels/resident/code_editor.html`](panels-resident-code_editor.html.md) | The page of code_editor (the file editor; `code_vi` until 2026-11-08). | [D-code-editor](panels-resident-code_editor.html.md#d-code-editor), [D-command-target](lib-core-commands.js.md#d-command-target) |
 | `panels/resident/code_vi_minimum.html` | The code_vi_minimum. | [D-minimum](lib-code-minimum.js.md#d-minimum) |
 | `panels/resident/code_xipe_in.html` | The page of code_xipe_in (Xipe Totec input). | [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue) |
-| `panels/resident/code_xipe_out.html` | The page of code_xipe_out (Xipe Totec transcript). | [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue) |
+| `panels/resident/code_xipe_out.html` | The page of code_xipe_out (Xipe Totec transcript; xipe_output in the synthesis xipe_set). | [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue) |
+| `panels/resident/xipe_bus.html` | The page of xipe_bus (holds the synthesis xipe_set's one /xipe connection). | [D-xipe-bus](lib-xipe-xipe-bus-page.js.md#d-xipe-bus) |
 | `panels/resident/decode_emacs.html` | The decode_emacs panel. | [D-decode-emacs](lib-vent-decode-table.js.md#d-decode-emacs) |
 | [`panels/resident/dialogue-input.html`](panels-resident-dialogue-input.html.md) | The page of dialogue input. | [D-decode-emacs](lib-vent-decode-table.js.md#d-decode-emacs), [D-dialogue-bridge](lib-vent-dialogue-output-panel.js.md#d-dialogue-bridge) |
 | [`panels/resident/dialogue-output.html`](panels-resident-dialogue-input.html.md) | The page of dialogue output. | [D-dialogue-bridge](lib-vent-dialogue-output-panel.js.md#d-dialogue-bridge) |
@@ -344,7 +352,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `panels/skins/frame.html` | The frame. | [D-block](lib-skin-thema.js.md#d-block), [D-dock](lib-skin-dock-layout.js.md#d-dock), [D-frame](lib-skin-frame-layout.js.md#d-frame), [D-logbook](lib-code-file-changes.js.md#d-logbook), [D-markdown](lib-code-markdown.js.md#d-markdown), [D-rename](lib-code-code-editor-lsp-actions.js.md#d-rename), [D-run-table](lib-task-run-table.js.md#d-run-table), [D-task-table](lib-task-task-table.js.md#d-task-table), [D-unified-dock](lib-skin-frame-dock.js.md#d-unified-dock), [D-synthesis](lib-skin-synthesis.js.md#d-synthesis) |
 | [`panels/skins/intent.html`](panels-skins-intent.html.md) | The page of intent skin. | [D-intent-resolution](lib-vent-resolver.js.md#d-intent-resolution) |
 | `panels/skins/tree.html` | The page of tree skin. | [D-tree-skin](lib-skin-tree-commands.js.md#d-tree-skin), [D-vim-via-input-line](lib-skin-skin-ex.js.md#d-vim-via-input-line) |
-| `panels/skins/xipe.html` | The page of xipe skin; with `?backend=<name>`, the window of another backend the relay serves. | [D-dictionary](lib-list-dict.js.md#d-dictionary), [D-references](lib-skin-recv-refs.js.md#d-references), [D-work-list](lib-core-work-log.js.md#d-work-list), [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue) |
+| `panels/skins/xipe.html` | The skin page for a backend's dialogue window with `?backend=<name>` (Nanahuatzin's `/nana`); the xipe window itself is now the synthesis xipe_set ([D-xipe-bus](lib-xipe-xipe-bus-page.js.md#d-xipe-bus)). | [D-dictionary](lib-list-dict.js.md#d-dictionary), [D-references](lib-skin-recv-refs.js.md#d-references), [D-work-list](lib-core-work-log.js.md#d-work-list), [D-xipe-dialogue](lib-xipe-xipe-session.js.md#d-xipe-dialogue) |
 | [`panels/tool/list.html`](panels-tool-list.html.md) | The page of list. | [D-dictionary](lib-list-dict.js.md#d-dictionary), [D-task-list](lib-task-task-list.js.md#d-task-list), [D-tree-skin](lib-skin-tree-commands.js.md#d-tree-skin), [D-ui-commands](lib-core-commands.js.md#d-ui-commands) |
 | [`panels/tool/xterm_cutoff.html`](panels-tool-xterm_cutoff.html.md) | The page of xterm_cutoff (compile output mirror). |  |
 | [`relay-console/w_list.html`](relay-console-w_list.html.md) | The page of window list (moved). |  |
@@ -357,6 +365,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `bus/messages.json` | The ledger of the panel bus (lib/core/panel-bus.js; D-bus-ledger): every message type the pages post or listen to, one entry each -- what it says, who posts it, who takes it, its payload, and how the takers are picked (scope, filter). | [D-bus-ledger](lib-core-panel-bus.js.md#d-bus-ledger), [D-decode-emacs](lib-vent-decode-table.js.md#d-decode-emacs), [D-juncture](lib-code-juncture.js.md#d-juncture), [D-markdown](lib-code-markdown.js.md#d-markdown), [D-minimum](lib-code-minimum.js.md#d-minimum), [D-run-table](lib-task-run-table.js.md#d-run-table), [D-say-side-effects](lib-core-panel-frame.js.md#d-say-side-effects), [D-task-list](lib-task-task-list.js.md#d-task-list), [D-task-table](lib-task-task-table.js.md#d-task-table) |
 | `docks/standard.json` | The standard dock: its parts and their grid below, left and right. | [D-dock](lib-skin-dock-layout.js.md#d-dock), [D-db-session](lib-relay-sql.exs.md#d-db-session) |
 | `syntheses/matrix_set.json` | The synthesis matrix_set: matrix_bar (its main), the table, a command line — the matrix skin as a synthesis. | [D-synthesis](lib-skin-synthesis.js.md#d-synthesis) |
+| `syntheses/xipe_set.json` | The synthesis xipe_set: xipe_bus (hidden), xipe_output, xipe_input (its main), dict_xipe — the Xipe dialogue window as a synthesis. | [D-xipe-bus](lib-xipe-xipe-bus-page.js.md#d-xipe-bus), [D-synthesis](lib-skin-synthesis.js.md#d-synthesis) |
 | `syntheses/database.json` | The synthesis database: db_bar (its main), the table (kind given), a command line in SQL — a database window. | [D-db-session](lib-relay-sql.exs.md#d-db-session), [D-synthesis](lib-skin-synthesis.js.md#d-synthesis) |
 | `syntheses/README.md` | How a synthesis is written and where it is looked for. | [D-synthesis](lib-skin-synthesis.js.md#d-synthesis) |
 | `input_target/code_editor.json` | Destination: a code_editor of the same skin, keys as typed. | [D-lead-key](lib-core-lead.js.md#d-lead-key), [D-unified-dock](lib-skin-frame-dock.js.md#d-unified-dock) |
@@ -374,7 +383,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | [`list_kinds/bookmarks.json`](list_kinds.md) | The tree's bookmarks. |  |
 | [`list_kinds/code_editor.json`](list_kinds.md) | The open code_editor panels. |  |
 | [`list_kinds/commands.json`](list_kinds.md) | The command palette. |  |
-| [`list_kinds/dict.json`](list_kinds.md) | The dictionary (`dict.json`). | [D-dictionary](lib-list-dict.js.md#d-dictionary) |
+| [`list_kinds/dict.json`](list_kinds.md) | The dictionary (`~work/dict.json`). | [D-dictionary](lib-list-dict.js.md#d-dictionary) |
 | [`list_kinds/killring.json`](list_kinds.md) | The kill-ring picker. |  |
 | [`list_kinds/locations.json`](list_kinds.md) | A list of places (grep results, references). |  |
 | [`list_kinds/lsp.json`](list_kinds.md) | The running language servers. |  |
@@ -382,7 +391,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | [`list_kinds/panels_and_skins.json`](list_kinds.md) | The launcher's catalogue of panels and skins. | [D-dock](lib-skin-dock-layout.js.md#d-dock), [D-frame](lib-skin-frame-layout.js.md#d-frame), [D-logbook](lib-code-file-changes.js.md#d-logbook), [D-run-table](lib-task-run-table.js.md#d-run-table), [D-suggestions](lib-skin-suggest.js.md#d-suggestions), [D-tree-skin](lib-skin-tree-commands.js.md#d-tree-skin) |
 | [`list_kinds/problems.json`](list_kinds.md) | The diagnostics of open code_editor panels. |  |
 | [`list_kinds/skin_list.json`](list_kinds.md) | The skins kept by `skin save` and the ones of `skins/` and `local/skins/` (the `skin_list` panel). | [D-frame](lib-skin-frame-layout.js.md#d-frame) |
-| [`list_kinds/slots.json`](list_kinds.md) | The tree skin's slots (`tree.json`). | [D-tree-skin](lib-skin-tree-commands.js.md#d-tree-skin) |
+| [`list_kinds/slots.json`](list_kinds.md) | The tree skin's slots (`~work/tree.json`). | [D-tree-skin](lib-skin-tree-commands.js.md#d-tree-skin) |
 | [`list_kinds/w_list.json`](list_kinds.md) | The windows connected to the relay. |  |
 | [`list_kinds/work.json`](list_kinds.md) | The record of work (`work list`). | [D-work-list](lib-core-work-log.js.md#d-work-list) |
 | [`list_kinds/work_watch.json`](list_kinds.md) | The work not finished yet (`work watch`). | [D-work-list](lib-core-work-log.js.md#d-work-list) |
@@ -425,6 +434,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `test/e2e/clone.mjs` | A file another code_editor has open is not opened a second time: `:e <path>` (and code_editor.html?path= by hand) opens its clone, ~work/clone/<path>, from the disk -- a file of its own; the frame's receiving side says so with the first code_editor as the reference (`go on`). | [D-say-side-effects](lib-core-panel-frame.js.md#d-say-side-effects), [D-work-place](lib-relay-fs_validate.exs.md#d-work-place) |
 | `test/e2e/code_closed.mjs` | A code_editor closed with unsaved edits, replaces): closing is never refused; the copy stays (the slot is kept, marked unsaved_closed) and the file_changes panel says so -- when the panel is closed (skin del) and when the whole window is reloaded (the panel reads the relay's slots when it starts). |  |
 | `test/e2e/citlalpol.mjs` | Citlalpol's records (written into the stack's own state) through the relay to citlalpol_bus, citlalpol_log (a log opened later, rows added, p, escapes as text) and citlalpol_image (glyphs, ways, counts, no markup). | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
+| `test/e2e/activity.mjs` | witness (started by the scenario; the stack's relay knows it as /witness) through activity_bus to activity_log: runs, terminal lines, a mirror's rows (added at the bottom, p pauses, text only), a step's end, witness restarting (a new snapshot). | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
 | `test/e2e/xipe_elsewhere.mjs` | Xipe Totec outside the dialogue window: the dock's `;i i` and its answer on the receiving side, a matrix_set's `xipe <line>`, the tab's title following the frame. | [D-xipe-elsewhere](lib-xipe-xipe-line.js.md#d-xipe-elsewhere) |
 | `test/e2e/matrix_csv.mjs` | The table's CSV link: written at the top of the FS root through the relay, the path said and second in the killring, never over a file. | [D-matrix-csv](lib-xipe-matrix-grid.js.md#d-matrix-csv) |
 | `test/e2e/matrix_kinds.mjs` | Tables as they are and declared kinds: matrix kinds, cards:all (radar's node ids), xipe_raw (a writing method refused), matrix filter, save-kind (never over one), json:, the frame's list kinds. | [D-matrix-raw](lib-xipe-matrix-kinds.js.md#d-matrix-raw) |
@@ -578,6 +588,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `test/work-commands.test.js` | Lib/skin/work-commands.js: the `work ...` and `who` lines of a skin's input form | [D-work-list](lib-core-work-log.js.md#d-work-list) |
 | `test/work-log.test.js` | Lib/core/work-log.js: the record of what is running and who is open, matched from the bus against the pairs of work.json | [D-work-list](lib-core-work-log.js.md#d-work-list) |
 | `test/citlalpol.test.js` | Unit tests of `lib/citlalpol/`: the bus, a record as a row, the glyphs and ways. | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
+| `test/activity.test.js` | Unit tests of `lib/activity/`: the state from a snapshot and events (held, old ones dropped, mirrors folded), the bus of the skin, the views as rows. | [D-activity](lib-activity-activity-bus-page.js.md#d-activity) |
 | `test/xipe-line.test.js` | Unit tests of `lib/xipe/xipe-line.js`, `lib/target/xipe.js` and `lib/recv/xipe.js`. | [D-xipe-elsewhere](lib-xipe-xipe-line.js.md#d-xipe-elsewhere) |
 | `test/xipe-client.test.js` | Unit tests of `lib/xipe/xipe-client.js`. |  |
 | `test/xipe-place.test.js` | Lib/xipe/xipe-place.js: a Xipe Totec path (from the project's root) as a path from the FS root |  |

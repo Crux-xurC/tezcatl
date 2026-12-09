@@ -654,7 +654,7 @@ Filter by typing. Single-letter keys work while the filter is empty.
 | `w_list` | the windows connected to the relay | `Del` disconnect |
 | `agenda` | the task list (cut with task_table's `L`, §4) | `t` next state, `d` DONE, `x` CANCELLED (and the tasks under), type in the filter and `M-n` add, `Enter` that line of the note, `Del` take it off the list (it stays in the table) |
 | `xipe_cards` (also `cards`) | Xipe Totec's functions (file:line, class, number of rows; functions with no rows too), fetched once on opening | `Enter` that function's table (`matrix`), `M-d` open its definition in `code_editor` |
-| `dict` | the dictionary (`dict.json`): completion for the input lines of the same skin | `p` add the newest kill, type `word: description` and `M-a` add, `Enter` into the input line |
+| `dict` | the dictionary (`~work/dict.json`): completion for the input lines of the same skin | `p` add the newest kill, type `word: description` and `M-a` add, `Enter` into the input line |
 
 **Suggestions** (`suggestion_list_line`, `suggestion_list_intent`, `suggestion_list_dict`) differ from lists: they show the next
 word of the line in cells (5 rows × 2 columns by default, filled top to bottom). `line`: lines of the input line
@@ -819,6 +819,11 @@ xipe do node/resolve module=Calc name=square arity=1 \
 
 Xipe Totec decides the target (`xipe choice project`). Tezcatl is the window and sends the lines without reading them.
 
+**The quickest start is the shipped skin `xipe_totec`** (`skin read xipe_totec`, or `skin_list` → `xipe_totec` → Enter): a frame with the
+table (`matrix_set`), the dialogue window and its dictionary together. The dialogue window's panels are a synthesis you can also place
+yourself: `skin add xipe_set` adds `xipe_bus` (holds the one `/xipe` connection), `xipe_input`, `xipe_output` and `dict_xipe` as one
+([D-xipe-bus](files/lib-xipe-xipe-bus-page.js.md#d-xipe-bus)); the input and output alone do nothing without a `xipe_bus` beside them.
+
 ### Dialogue window (`xipe`)
 
 - `Ctrl-Enter` in the input. One line is one send, written as after `xipe` in a terminal (`xipe` and `do` may be left out)
@@ -826,6 +831,9 @@ Xipe Totec decides the target (`xipe choice project`). Tezcatl is the window and
 - Usable: `help`, `show`, `scan`, `eval`, methods (`row/add …`, `eval/cancel`, `roster`), `search`, `dialogue depends <id>`,
   `dialogue do <method>`, `dialogue rewrite`, `dialogue update`
 - Not usable (type them in a terminal): `choice project`, `table generate`, `config`, `refresh` (settings change with `dialogue update`)
+  - **Switching the project** is more than the terminal command: a session serves the project `xipe start` was launched on, so run
+    `xipe choice project <path>` in a terminal and then start Xipe Totec again (the window reattaches, §9 above). The last line, below in
+    this list, is about other settings, which the server does take at its next request — the project is not one of them
 - **Several lines sent together run at the same time.** To use the result of a line, wait for its answer or join them with `--`
 - Starting a dialogue (`search`, `dialogue depends`, `dialogue do`, `dialogue rewrite`, `dialogue update`) makes the next line its
   answer. **This is shared by all windows**: do not type from another window in the middle. Empty lines are not sent, so a list is
@@ -943,6 +951,20 @@ the records of the bus of their own skin (without one they say so). The bus line
   `citlalpol.json`'s
 - Nothing here changes Citlalpol: what may pass is its `access.json`, edited by you ([D-citlalpol-bus](files/lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus))
 
+### witness (`activity_bus`, `activity_log`)
+
+[witness](https://github.com/Crux-xurC/witness) (a separate tool) starts the applications you give it and records their runs, their
+output and mirrors of the files they write. To see it here, the relay must know it: add `"witness"` to the relay's `backends.json`
+and write `witness.json` beside it (`{".": {"mode": "connect", "host": "127.0.0.1", "port": 4500}}`), then restart the relay. In a
+frame: `skin add activity_bus`, then `skin add activity_log`. The bus line shows whether witness is connected and whether events flow.
+
+- `activity_log` has views, turned with `t` (next) and `T` (previous): **runs** (what is running now, and applications that ended),
+  **terminal** (the applications' output lines, stdout and stderr), and **one view a mirror** (a file an application wrote, its rows by
+  their keys; above the table, the file, its time and when witness read it). New lines and rows are added at the bottom; `p` pauses and
+  goes on; `/` filters, sorting, colours and `y` as in a matrix
+- A mirror is for looking: it may lag the file. Nothing here operates an application — use its own way in
+  ([D-activity](files/lib-activity-activity-bus-page.js.md#d-activity))
+
 ## 10. Settings files
 
 Tezcatl (at the top of the repository):
@@ -960,8 +982,9 @@ Tezcatl (at the top of the repository):
 | `tasks/` | the task_table's columns, the run_table's keys and templates |
 | `skins/`, `blocks/`, `thema/`, `docks/` | saved frames, how panels are dressed, the bands' looks, the dock's layouts (yours under `local/`) |
 
-At the top of the FS root (not in git): `tree.json` (the tree skin's slots), `dict.json` (the dictionary). Tasks are notes' tables
-and their books (`~work/books/`).
+In the work place `~work/` (`$XDG_STATE_HOME/tezcatl/work`, outside every project; not in git): `tree.json` (the tree skin's slots),
+`dict.json` (the dictionary) — `dataFile` in `list_kinds/slots.json` / `list_kinds/dict.json` names another file (a path from the FS
+root, e.g. to keep it in a project's git). Tasks are notes' tables and their books (`~work/books/`).
 
 Main environment variables: `TEZCATL_FS_ROOT` (the root of files), `TEZCATL_RELAY_PORT`, `TEZCATL_ALLOWED_ORIGINS` (opened on other
 ports), `TEZCATL_MIRROR_DIR`, `TEZCATL_WORK_DIR`, `XIPE_TOTEC_PORT`, `XIPE_TOTEC_LSP=off` (scan without a language server).

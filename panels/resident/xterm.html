@@ -154,7 +154,12 @@
 
     if (Tezcatl.panelFrame) {
       Tezcatl.panelFrame.init({ role: 'xterm', name: PANEL_NAME });
-      Tezcatl.panelFrame.setFocusTarget(termEl);
+      // The keyboard goes to xterm's own hidden textarea, which only term.focus()
+      // reaches -- focusing the container (termEl) does not, so moving the frame's
+      // focus here (not a click) left the terminal deaf until clicked. onFocus runs
+      // on every frame 'focus', so a line of the dock's navigation types straight away.
+      Tezcatl.panelFrame.setFocusTarget(function () { return term.textarea || termEl; });
+      Tezcatl.panelFrame.onFocus(function () { term.focus(); });
       Tezcatl.panelFrame.onInsert(function (text) {
         if (typeof text !== 'string' || ended) return;
         term.paste(text);

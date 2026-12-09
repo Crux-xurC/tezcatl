@@ -92,6 +92,7 @@ removed, and the files involved.
 | [D-xipe-approval](files/lib-xipe-xipe-classes.js.md#d-xipe-approval) | the classes waiting for a person (an agent's proposals, bodies changed since) are a table, and `matrix approve` approves the rows selected | `lib/xipe/xipe-classes.js` |
 | [D-xipe-dialogue](files/lib-xipe-xipe-session.js.md#d-xipe-dialogue) | only `input` is sent; what a line means is Xipe Totec's | `lib/xipe/xipe-session.js` |
 | [D-citlalpol-bus](files/lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) | Citlalpol's records are read as files through the relay by one panel per skin (citlalpol_bus), which passes them to the log (a table, rows only added) and the picture | `lib/citlalpol/citlalpol-bus-page.js` |
+| [D-activity](files/lib-activity-activity-bus-page.js.md#d-activity) | witness's events reach a skin through one bus panel (activity_bus) over the relay's /witness (witness served as a backend, D-xipe-relay); activity_log shows runs, terminal output and mirrors as tables, never operating anything | `lib/activity/activity-bus-page.js` |
 | [D-xipe-elsewhere](files/lib-xipe-xipe-line.js.md#d-xipe-elsewhere) | Xipe Totec is a destination of the dock, and a matrix_set's line reaches it; lines go as the dialogue window sends them | `lib/xipe/xipe-line.js` |
 | [D-dictionary](files/lib-list-dict.js.md#d-dictionary) | storing, registering and using words are generic parts; a backend's text is never read | `lib/list/dict.js` |
 | [D-tree-skin](files/lib-skin-tree-commands.js.md#d-tree-skin) | the tree shows and selects; slots are edited by a list; commands are translated by the skin | `lib/skin/tree-commands.js` |
@@ -136,6 +137,7 @@ removed, and the files involved.
 | [D-db-backend](files/lib-relay-sql.exs.md#d-db-backend) | a database is a third backend: Tezcatl's own MariaDB (`nix/db`, :3307), reached by the relay's `/sql` (a session per database window); SQL is never read by Tezcatl | `lib/relay/sql.exs` |
 | [D-db-session](files/lib-relay-sql.exs.md#d-db-session) | a person logs in to a numbered database window (its own session, the password asked in the window); window 1 is the intents' (an intent's `sql`, its values to the `?`s; books made its temporary tables by `sql.load`), where no statement is typed (built) | `lib/relay/sql.exs` |
 | [D-synthesis](files/lib-skin-synthesis.js.md#d-synthesis) | a synthesis is a panel written in JSON: its name, looked up, places several panels, one of them its main (the way in, what speaks for it, where its behaviour lives); to the skin one panel | `lib/skin/synthesis.js` |
+| [D-xipe-bus](files/lib-xipe-xipe-bus-page.js.md#d-xipe-bus) | the dialogue window's one `/xipe` connection and its dictionary wiring move from the skin page into a hidden panel (`xipe_bus`), so the input, output and dictionary are a synthesis (`xipe_set`) a frame can `skin add`; not a de-dup bus like citlalpol's (`/xipe` is already a broadcast) | `lib/xipe/xipe-bus-page.js` |
 
 ## 4. Withdrawn proposals
 

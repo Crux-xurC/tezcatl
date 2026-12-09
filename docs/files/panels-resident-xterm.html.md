@@ -57,6 +57,14 @@ Phase 8 — PTY + xterm.js (the design's source of truth: decisions, and what wa
   Harmless alone. `?cmd=` (split at blanks) overrides the command: `?cmd=` > `config.json` `pty.shell` > `['bash','-l']`; the relay checks
   `cmd[0]` on PATH, so `?cmd=claude` runs the Claude Code CLI in its own PTY pane.
 
+  **Focus (2026-11-30)** — the keyboard goes to xterm's own hidden textarea (`.xterm-helper-textarea`), which only `term.focus()` reaches;
+  focusing the container element (`#term`) does not. So `setFocusTarget` is given a function returning `term.textarea`, and `onFocus`
+  calls `term.focus()` — the latter runs on every frame `focus` (`panel-frame`'s bus `focus`, posted by `frame-focus.js` when the dock's
+  navigation enters a panel), so moving the frame's focus onto the terminal makes it ready to type without a click. Before this it set
+  `setFocusTarget(termEl)` only, and a pane entered from the dock stayed deaf until clicked (the iframe's `document.activeElement` was
+  `BODY`, not the textarea). Checked by `test/e2e/frame_xterm_focus.mjs`. The same page is every PTY pane (`xterm`, `claude`, `codex`), so
+  all gain it.
+
   Decisions (changing them moves things around):
   1. The PTY library is erlexec (`pty: true`): `open_port` gives no real PTY, so full-screen programs (nvim) do not run
   2. One connection = one PTY, ended by a disconnect. Work that needs persistence runs tmux inside the PTY

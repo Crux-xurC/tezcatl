@@ -111,6 +111,9 @@ Open:
     commands. Tezcatl only sends their line to a terminal (as `:m xterm`); what runs is tezcatlipoca's script
   - The first one narrowed: Linux x86_64 only; Poca as `build/Release` with a list of the system libraries CEF needs; language servers,
     OCaml and GHC from the person's own environment. Numbered 0.x until combinations have been checked over time
+  - **forbidden and Citlalpol bundled too** (crux, 2026-12-01; before, they were to stay out). Each has its own repository and works
+    alone (a version of each without Nix comes later); in tezcatlipoca the citlalpol panels (`lib/citlalpol/`) show what they do.
+    zoozve (Citlalpol's gate, its own repository too) goes in with Citlalpol (crux, 2026-12-01)
 - Order: the intents (1. above) brought to a set level and the whole tested (2.) → the development releases, one by one → time to learn, and the version
   without Nix → one trial of the whole → tezcatlipoca. "Within days" of the development releases is an effort target, not a promise:
   the development releases draw no one until they are announced, so there is room to learn. In parallel with the rest of this list
@@ -119,6 +122,28 @@ Open:
   Poca's secret row with it) for Tezcatl, then Xipe Totec; then tezcatlipoca's lock and commands. Poca's packaging starts from sorting out CEF's dependencies (tried
   once and left for now). Places that assume Nix are marked `<!-- env:nix -->` in the documents,
   to be revised for tezcatlipoca — `grep -rn "env:" docs README.md`
+- **Running from a read-only place: tezcatlipoca with Nix** (a proposal under consideration, 2026-12-01; not decided). With CEF in
+  nixpkgs, Poca, forbidden and zoozve build as Nix packages (their flakes, not yet pushed), so tezcatlipoca could also be one flake
+  pulling the repositories together. A package lives in the read-only Nix store, so Tezcatl must not write into its own directory, or
+  read a person's own files from it. The course (crux): change Tezcatl's behaviour rather than copy it somewhere writable. What is to
+  move (the relay's state is already outside: `$XDG_STATE_HOME/tezcatl/` `ids`, `mirror`, `work` and `juncture` under it; so are the pages'
+  writes through `/fs` to `~work/` — `store/`, `books/`, `old/`, `matrix_kinds/`, `logs/`, `emacs/`, the saved skins):
+
+  | What | Today | Proposed |
+  |---|---|---|
+  | The dictionary `dict.json`, the tree skin's slots `tree.json` (written) | **Done 2026-12-01**: `~work/dict.json`, `~work/tree.json` ([D-dictionary](files/lib-list-dict.js.md#d-dictionary), "Where the data lives"); before, relative, so at the top of the FS root | — |
+  | `local/` (a person's skins, thema, docks, blocks, syntheses, `list_kinds/panels_and_skins.json`; read by the pages as siblings) | In the repository, git-ignored | `$XDG_CONFIG_HOME/tezcatl/local/`, served at `/local/` by the page server |
+  | `backends.json` (the relay's extra Xipe backends) | Read from the relay's working directory | `$XDG_CONFIG_HOME/tezcatl/backends.json` |
+  | `local.env` (this machine's variables) | Sourced by the devShell and `nix/t` from the repository | `$XDG_CONFIG_HOME/tezcatl/local.env`; the package's starter sources it |
+  | The FS root's default | `TEZCATL_FS_ROOT`, else the relay's working directory — the package's own directory in the store | To decide: `$HOME`, or refuse to start without one |
+  | `fonts/` (Senobi Gothic, never distributed) | Beside the pages | As today: the package has none and `lib/core/fonts.css` falls back to `local()`; whether a person's `$XDG_DATA_HOME/tezcatl/fonts/` is served instead is open |
+  | Shipped settings a person may edit (`lsp.json`, `project_env.json`, `config.json`, `citlalpol.json` …) | Edited in place | To decide: read-only shipped defaults with an override under `$XDG_CONFIG_HOME/tezcatl/`, or left as they are |
+
+  What a package carries and what comes from the person: Erlang, Elixir and the relay's Hex packages are Tezcatl's own and are in the
+  package, called by absolute path, so that the `PATH` handed to terminals, language servers and Xipe Totec's REPLs stays the person's (forbidden's
+  wrapper had this leak, fixed 2026-12-01). The tools the panels call — ripgrep, language servers, git, Emacs — are the person's own, as
+  without Nix: a `check` command says which are missing and how to install them. Emacs and the fonts stay as they are now. Xipe Totec's
+  side: its `document/scope.md` ("Decided (not implemented)")
 - Before the development releases: the Publishing row below. The relay's own connections to `:4000` / `:4200` were re-examined
   (crux, 2026-11-09) and moved to after the release: browsers are already refused at all three ports (emacs-vent refuses any `Origin`,
   Xipe Totec allows only listed ones, the relay asks for Poca's secret), and programs of the same user are outside by D-poca-secret. What
@@ -148,7 +173,7 @@ Open:
 | Showing and verifying | Panels for PDF / LaTeX; an E2E of the dialogue bridge with a real Coq through the relay (the one E2E not done); Magit / dired / org views | Later — [D-dialogue-bridge](files/lib-vent-dialogue-output-panel.js.md#d-dialogue-bridge) |
 | Poca's secret | What a page says when it was opened outside Poca (today every request is refused, silently; crux has a plan; the refusals carry CORS for allowed origins so a page can tell); other users of a shared machine (after the development release; examined 2026-11-09): a secret on every connection without `Origin` —
 the relay's `:4100` (Xipe Totec's `/lsp` then sending one), and the relay's own connections to emacs-vent `:4000` and Xipe Totec `:4200`
-(changes in both published libraries); the page server `:4001` (static files of the repository are readable from any browser — `local.env`, `dict.json`; judged a small risk); the input panel's "connected" means the relay, not Emacs — show Emacs' own state apart (`GET /windows` has `alive`) | Stage 1 done — [D-poca-secret](files/lib-relay-secret_gate.exs.md#d-poca-secret) |
+(changes in both published libraries); the page server `:4001` (static files of the repository are readable from any browser — `local.env`; judged a small risk); the input panel's "connected" means the relay, not Emacs — show Emacs' own state apart (`GET /windows` has `alive`) | Stage 1 done — [D-poca-secret](files/lib-relay-secret_gate.exs.md#d-poca-secret) |
 | Project environments | Moving the language servers of `nix/dev-tools.nix` into the projects' flakes (today they stay as the relay's own, after a project's PATH); keeping `env xterm`'s project with a saved skin and over a reload; telling Xipe Totec's scanner about the environment | Stage 1 done — [D-project-env](files/lib-relay-project_env.exs.md#d-project-env) |
 | Publishing | emacs-vent's unibyte strings; carrying large output; splitting the table of special keys; sending large input step by step; the daemon electing again; a WebSocket push for `w_list`; showing a real LCARS-like setup | Choose when publishing |
 | Editor keymaps | After [D-code-editor](files/panels-resident-code_editor.html.md#d-code-editor) (keys per keymap, `code.to-input`, `inputLineEx`: done 2026-11-08): the kill-ring bridge for emacs (`@replit/codemirror-emacs` keeps its ring inside — a fork, or a bundle exporting it); codemirror-emacs' own keys (`C-e`, `C-f` …) do not answer CDP's synthetic keys in the E2E (before the change too) — to be tried with a real keyboard; a Kakoune-like keymap (`kak`) | Partly done |

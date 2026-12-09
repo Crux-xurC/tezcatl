@@ -794,3 +794,14 @@ test('skin_list.remove: Del twice moves a saved skin to ~work/old/skins/ (writte
     assert.equal(writes.length, 1);
   } finally { global.fetch = realFetch; }
 });
+
+// D-dictionary "Where the data lives": the shipped lists write into the work place, never into the FS root
+// (a person's project) or Tezcatl's own directory
+test('dict and slots: the shipped dataFile is under ~work/', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  for (const f of ['dict.json', 'slots.json']) {
+    const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'list_kinds', f), 'utf8'));
+    assert.match(cfg.dataFile, /^~work\//, f);
+  }
+});

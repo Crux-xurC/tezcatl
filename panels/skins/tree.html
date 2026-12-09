@@ -196,7 +196,7 @@
     if (!slotsFileP) {
       slotsFileP = fetch(Tezcatl.config.sibling('list_kinds/slots.json'), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : {}; })
-        .then(function (c) { return (c && c.dataFile) || 'tree.json'; }, function () { return 'tree.json'; });
+        .then(function (c) { return (c && c.dataFile) || '~work/tree.json'; }, function () { return '~work/tree.json'; });
     }
     return slotsFileP;
   }

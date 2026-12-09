@@ -42,7 +42,7 @@ authentication**: it asks nothing about who; it reads a value the browser sets a
   a page's JS could take `ws://127.0.0.1:4000` and inject keys. emacs-vent's `on-open` closes a connection that has `Origin` (a
   browser) without giving it the slot; the relay (gun) and websocat send none
 - **Left**: the page server `:4001` (`python3 -m http.server`) has no `Host` check; files not committed in the repository directory
-  (`dict.json`, `local.env`, `Old/`) are readable the same way
+  (`local.env`, `Old/`) are readable the same way (the dictionary was too, until it moved to `~work/` on 2026-12-01)
 
 **From afar**: SSH port forwarding to **the same port numbers** keeps the origin, so the default list passes.
 

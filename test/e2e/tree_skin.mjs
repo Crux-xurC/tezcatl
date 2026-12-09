@@ -3,7 +3,8 @@
 // code_editor, code_editor saves it itself (also after the window that opened it is
 // gone), and the `tree ...` commands edit the slots through the list (tidied
 // to 1..n on every write; an unreadable file is never written). Writes its
-// own files under $E2E_DIR/fsroot (the isolated FS root).
+// own files under $E2E_DIR/fsroot (the isolated FS root); the slots are
+// $E2E_DIR/work/tree.json (~work/tree.json: the stack's work place).
 import fs from 'node:fs';
 import path from 'node:path';
 import { openPage, attachTo, PAGES, check, done } from './cdp.mjs';
@@ -13,14 +14,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const vimW = async (pg) => { await pg.key('Escape', 'Escape', ''); await wait(100); await pg.key(':', 'Semicolon', ':', 8); await wait(100); await pg.send('Input.insertText', { text: 'w' }); await pg.key('Enter', 'Enter', '\r'); };
 const E2E = process.env.E2E_DIR || path.join(process.env.TMPDIR || '/tmp', 'tezcatl-e2e');
 const root = path.join(E2E, 'fsroot');
+const slotsFile = path.join(E2E, 'work', 'tree.json');
+fs.mkdirSync(path.dirname(slotsFile), { recursive: true });
 fs.mkdirSync(path.join(root, 'proj', 'sub'), { recursive: true });
 fs.writeFileSync(path.join(root, 'proj', 'a.txt'), 'alpha\n');
 fs.writeFileSync(path.join(root, 'proj', 'b.txt'), 'beta\n');
-fs.writeFileSync(path.join(root, 'tree.json'), JSON.stringify({ slots: [
+fs.writeFileSync(slotsFile, JSON.stringify({ slots: [
   { order: 2, tag: 'proj', path: 'proj' },
   { order: 1, tag: 'root', path: '' },
 ] }, null, 2) + '\n');
-const slotsOnDisk = () => { try { return JSON.parse(fs.readFileSync(path.join(root, 'tree.json'), 'utf8')).slots; } catch (_) { return null; } };
+const slotsOnDisk = () => { try { return JSON.parse(fs.readFileSync(slotsFile, 'utf8')).slots; } catch (_) { return null; } };
 
 // a basic skin open alongside: the tree skin's tree must not open files in it
 const basic = await openPage(PAGES + 'panels/skins/basic.html');
@@ -114,15 +117,15 @@ check(await cmd('tree del 9', /^! .*there is no slot 9/), 'tree del of a missing
 check(await cmd('tree set', /^! .*no such command: set/), 'an unknown command says so');
 
 // hand-edited file (gaps, out of order) -> tree update tidies it
-fs.writeFileSync(path.join(root, 'tree.json'), JSON.stringify({ slots: [{ order: 9, tag: 'b', path: 'proj' }, { order: 4, tag: 'a', path: '' }] }));
+fs.writeFileSync(slotsFile, JSON.stringify({ slots: [{ order: 9, tag: 'b', path: 'proj' }, { order: 4, tag: 'a', path: '' }] }));
 check(await cmd('tree update', /read again/), 'tree update');
 check(JSON.stringify(slotsOnDisk()) === JSON.stringify([{ order: 1, tag: 'a', path: '' }, { order: 2, tag: 'b', path: 'proj' }]), 'tree update sorts and renumbers a hand-edited file');
 
 // an unreadable file: said, and never written
-fs.writeFileSync(path.join(root, 'tree.json'), '{ "slots": [ oops');
+fs.writeFileSync(slotsFile, '{ "slots": [ oops');
 check(!!(await p.waitFor(`/could not read the list/.test(document.getElementById('status').textContent)`, 5000)), 'an unreadable slots file is said in the bar');
 check(await cmd('tree add proj', /^! .*not written/), 'a command on it is refused');
-check(fs.readFileSync(path.join(root, 'tree.json'), 'utf8') === '{ "slots": [ oops', 'and the file is left as it was');
+check(fs.readFileSync(slotsFile, 'utf8') === '{ "slots": [ oops', 'and the file is left as it was');
 
 // tree edit -> fix it in code_editor -> :w -> tree update
 await cmd('tree edit', null);

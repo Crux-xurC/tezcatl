@@ -23,6 +23,7 @@ Only names usable as file names (letters, digits, `_` `.` `-`) are read from fil
 | `demo` | a terminal above a `matrix_set` (Xipe Totec's rows as a table): the layout of Xipe Totec's demo video |
 | `vibe_coding` | Claude Code (`claude`) at the left; the file tree and the killring at the right |
 | `agenda` | a note's table as a table (`task_table`) |
+| `xipe_totec` | a Xipe Totec workspace: the `matrix_set` table, the dialogue window (`xipe_input` / `xipe_output`, held by a `xipe_bus`) and its dictionary (`dict_xipe`) ([D-xipe-bus](../docs/files/lib-xipe-xipe-bus-page.js.md#d-xipe-bus)) |
 
 The pages are served as files and a directory cannot be listed, so `index.json` names the skins here: the `skin_list` panel reads
 it (and `local/skins/index.json`, if you keep one there) to show them. A skin added here goes into `index.json` too

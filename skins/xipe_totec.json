@@ -1,0 +1,1 @@
+{"name":"xipe_totec","type":"C","axis":"h","ratio":[4,3,1],"focus":"31","columns":[[["matrix_set",1,1,false,{"synthesis":"matrix_set_1"}]],[["xipe_input",1,1,false],["xipe_output",2,2,false]],[["dict_xipe",1,3,true],["xipe_bus",2,1,false]]],"dock":{"side":"b","size":{"b":"30%","r":"30%"}}}
