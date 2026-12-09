@@ -83,3 +83,75 @@ test('log: views, runs, terminal lines and mirrors as rows of text', () => {
     /^\/p\/t\.jsonl · file 12-10 01:02:03 · read 12-10 01:02:04 · 1 rows · 2 earlier left out$/);
   assert.equal(L.mirrorHead({ path: '/p', op: 'gone', reason: 'no such file' }), '/p -- gone: no such file');
 });
+
+const M = require(path.join(__dirname, '../lib/activity/activity-map.js'));
+const C = require(path.join(__dirname, '../lib/skin/activity-map-commands.js'));
+
+test('map: the frame line, and the picture beside activity.json', () => {
+  assert.equal(M.parse('image x.png'), null);
+  assert.deepEqual(M.parse('activity_map maps/a.json'), { path: 'maps/a.json' });
+  assert.match(M.parse('activity_map').error, /no path/);
+  assert.match(M.parse('activity_map http://x/a.json').error, /not a URL/);
+  assert.equal(M.sibling('maps/flow/activity.json', 'flow.svg'), 'maps/flow/flow.svg');
+  assert.equal(M.sibling('maps/flow/activity.json', '../pics/./a.svg'), 'maps/pics/a.svg');
+  assert.equal(M.sibling('~work/maps/a.json', 'a.svg'), '~work/maps/a.svg');
+  assert.equal(M.sibling('a.json', '~work/a.svg'), '~work/a.svg');
+  assert.equal(M.sibling('a.json', '/etc/a.svg'), null);
+  assert.equal(M.sibling('a.json', 'file:///a.svg'), null);
+});
+
+test('map: patterns -- * for any run of characters, the rest as it is', () => {
+  const re = M.patternRe('running:xipe_totec/*/eval');
+  assert.ok(re.test('running:xipe_totec/p1/eval'));
+  assert.ok(re.test('running:xipe_totec/a/b/eval'));
+  assert.ok(!re.test('running:xipe_totec/p1/eval2'));
+  assert.ok(!M.patternRe('running:a.b/*').test('running:aXb/c'), 'a dot is a dot');
+  assert.ok(M.patternRe('*').test('anything:at/all'));
+});
+
+test('map: activity.json compiled; a bad rule left out and said, the others kept, in order', () => {
+  const c = M.compile({ version: 1, image: 'm.svg', rules: [
+    { when: 'running:a/*', effects: [{ target: 'n1', type: 'pulse', color: '#0cf', period_ms: 800 }] },
+    { when: 'running:a/*', effects: [{ target: 'n1', type: 'explode' }] },
+    { when: 'completed:a/*', effects: [{ target: 'n1', type: 'reset' }, { target: 'n1', type: 'color', value: '#22c55e', for_ms: 3000 }] },
+    { when: 'x', effects: [{ target: 'bad id!', type: 'show' }] },
+    { when: 'y', effects: [{ target: 'n2', type: 'color', value: 'url(http://x)' }] },
+    { when: 'z', effects: [{ target: 'dot', type: 'travel' }] },
+    { effects: [] },
+  ] }, 'maps/activity.json');
+  assert.equal(c.image, 'maps/m.svg');
+  assert.deepEqual(c.rules.map((r) => r.n), [1, 3]);
+  assert.equal(c.problems.length, 5);
+  assert.match(c.problems[0], /rule 2 .*no effect "explode"/);
+  assert.match(c.problems.join('\n'), /colour/);
+  assert.match(c.problems.join('\n'), /travel needs path/);
+  assert.deepEqual(M.matching(c.rules, 'running:a/p').map((r) => r.n), [1]);
+  assert.deepEqual(M.matching(c.rules, 'error:a/p'), []);
+  assert.match(M.compile({ version: 2, image: 'a', rules: [] }, 'a.json').error, /version/);
+  assert.match(M.compile({ version: 1, rules: [] }, 'a.json').error, /image/);
+});
+
+test('map: the notes -- objects missing from the picture, rules never matched, addresses no rule matched', () => {
+  const c = M.compile({ version: 1, image: 'm.svg', rules: [
+    { when: 'running:a/*', effects: [{ target: 'n1', type: 'pulse' }] },
+    { when: 'running:b/*', effects: [{ target: 'ghost', type: 'travel', path: 'route' }] },
+  ] }, 'a.json');
+  assert.deepEqual(M.missing(c.rules, (id) => id === 'n1' || id === 'route'), ['ghost']);
+  const l = M.ledger(c.rules, 2);
+  l.seen('running:a/x', M.matching(c.rules, 'running:a/x'));
+  ['terminal:a/stdout', 'matrix:a/t', 'terminal:a/stdout', 'error:a/x'].forEach((a) => l.seen(a, M.matching(c.rules, a)));
+  assert.deepEqual(l.never(), ['rule 2 (running:b/*)']);
+  assert.deepEqual(l.unmatched(), ['matrix:a/t', 'error:a/x'], 'the last ones, each once');
+});
+
+test('map: the frame line goes to the panel meant, or adds one', () => {
+  const said = [], posted = [], added = [];
+  const h = (panels) => C.wire({ bus: { post: (t, p, o) => posted.push([t, p, o]) }, M, recv: (t) => said.push(t), add: (p) => { added.push(p); return true; }, panels: () => panels });
+  assert.equal(h([]).handle('markdown x'), false);
+  h([]).handle('activity_map a.json');
+  assert.deepEqual(added, ['a.json']);
+  h([{ id: 'p1', bus: 'b1', place: '1.1', focused: false }, { id: 'p2', bus: 'b2', place: '1.2', focused: true }]).handle('activity_map b.json');
+  assert.deepEqual(posted, [['activity_map.load', { path: 'b.json' }, { to: 'b2' }]]);
+  assert.equal(h([]).handle('activity_map'), false);
+  assert.match(said[said.length - 1], /no path/);
+});

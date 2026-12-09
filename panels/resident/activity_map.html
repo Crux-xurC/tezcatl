@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>activity_map — Tezcatl</title>
+<link rel="stylesheet" href="../../lib/core/fonts.css">
+<style>
+  /* A picture moved by witness's events (lib/activity/activity-map-page.js): an SVG of the person's, shown sandboxed */
+  html, body { height: 100%; margin: 0; }
+  body { background: #000; color: #ddd; display: flex; flex-direction: column; font: 11px/1.6 var(--tz-ui-font, monospace); outline: none; }
+  #head { flex: 0 0 auto; display: flex; gap: 1em; align-items: center; padding: 3px 10px; background: #06100c; color: #7fc0a2;
+          border-bottom: 1px solid #1a3326; white-space: nowrap; overflow: hidden; }
+  #head b { color: #1cc8ff; font-weight: normal; }
+  #what { color: #5c806e; overflow: hidden; text-overflow: ellipsis; }
+  #state.none { color: #ffcc66; }
+  #state.err { color: #ff7a6b; }
+  #pic { flex: 1 1 auto; min-height: 0; }
+  #notes { flex: 0 0 auto; max-height: 40%; overflow: auto; margin: 0; padding: 3px 10px; border-top: 1px solid #1a3326;
+           background: #030805; color: #bbb; white-space: pre-wrap; word-break: break-all; }
+  #notes[hidden] { display: none; }
+  #foot { flex: 0 0 auto; padding: .2em .7em; color: #5c806e; border-top: 1px solid #1a3326; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body tabindex="0">
+<div id="head"><b>activity map</b><span id="what"></span><span id="state"></span></div>
+<div id="pic"></div>
+<pre id="notes" hidden></pre>
+<div id="foot">r: read activity.json and the picture again · n: notes (objects missing, rules and addresses unmatched) · activity_map &lt;path&gt; in the frame</div>
+<script src="../../lib/core/config.js"></script>
+<script src="../../lib/core/panel-bus.js"></script>
+<script src="../../lib/core/panel-frame.js"></script>
+<script src="../../lib/activity/activity-state.js"></script>
+<script src="../../lib/activity/activity-map.js"></script>
+<script src="../../lib/activity/activity-map-svg.js"></script>
+<script src="../../lib/activity/activity-map-page.js"></script>
+</body>
+</html>

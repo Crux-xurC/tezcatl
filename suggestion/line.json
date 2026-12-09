@@ -74,6 +74,7 @@
     { "line": "markdown follow", "desc": "the markdown panel follows the code_editor that has its note", "in": "frame" },
     { "line": "markdown unfollow", "desc": "the markdown panel shows the saved text again", "in": "frame" },
     { "line": "image <path>", "desc": "a picture of the pages (assets/…) in the image panel (none: one added)", "in": "frame" },
+    { "line": "activity_map <path>", "desc": "an activity.json (a picture and rules for witness's events) in the activity_map panel (none: one added)", "in": "frame" },
     { "line": "juncture point [path]", "desc": "keep the text of the code_editor as a point (D-juncture)", "in": "frame" },
     { "line": "juncture back [path]", "desc": "the parent point into the code_editor, unsaved", "in": "frame" },
     { "line": "juncture forward [path]", "desc": "the child point taken last into the code_editor, unsaved", "in": "frame" },

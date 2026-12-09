@@ -34,8 +34,21 @@ write; its protocol is its `docs/protocol.md`) is seen in Tezcatl through panels
   lines and a mirror's appended rows are only added at the bottom (the exception of D-citlalpol-bus, for the same reason); a mirror's
   reset replaces its table. `p` pauses (what comes meanwhile waits, counted). A snapshot (witness restarted, the relay reconnected)
   replaces everything the log had
-- **activity_map** (a picture: objects of an SVG changed by rules matched on addresses) is the next panel; its checks are done
-  (sanitizing, a sandboxed frame without scripts, a CSP — any one alone stopped a hostile SVG) and it is not made yet
+- **activity_map** — a picture moved by the events (2026-12-10, crux: the picture and the correspondence are two things a person
+  makes, nested in one file). `activity.json` names an SVG (relative to it) and rules: `when`, a pattern of addresses (`*` for any
+  run of characters, nothing else special), and effects on objects of the picture by `id` — `color`, `glow`, `pulse`, `blink`, `show`,
+  `hide`, `text`, `rotate`, `travel` (along a path of the picture), `reset`, each may end by itself after `for_ms`. Every rule that
+  matches is applied, in the order written. The panel knows neither witness nor what the picture is of; **they meet only in
+  activity.json**, so a picture of a network or a mimic diagram needs no code. The frame's `activity_map <path>` gives it the file
+  (under the FS root or `~work/`, read through `/fs/read`); `r` reads again. A snapshot puts the picture back and applies the open
+  runs' rules; what passed before it is not replayed. **To make the two agree**, `n` shows: objects the rules name that the picture
+  lacks (errors), rules that never matched and addresses no rule matched (notes); a bad rule is left out and said, the others work.
+  **The picture is a person's file and may be hostile**: three guards, each of which alone stopped a hostile SVG in the checks made
+  before (a `<script>`, `on*` handlers, `javascript:` links, `<set>` on an href, `<foreignObject>`, outside `<image>`, `@import` and
+  `url()`): it is sanitized (`DOMParser` runs nothing; those are taken out, and said in the notes), shown in an iframe sandboxed without
+  `allow-scripts`, and under a CSP that loads nothing from outside. Effects are CSS classes and variables set from the panel; the
+  picture's own animations (SMIL) are taken out, so a picture is drawn, not programmed. **What the SVG and activity.json must be**:
+  [lib/activity/activity-map-page.js](lib-activity-activity-map-page.js.md)
 
 **What the panels never do**: operate an application (input goes through the application's own way in, never through witness or
 here), interpret a line or a row (every value is text, control characters shown as `\xNN`), or use a mirror as an input — a mirror

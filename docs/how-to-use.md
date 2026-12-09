@@ -962,6 +962,24 @@ frame: `skin add activity_bus`, then `skin add activity_log`. The bus line shows
   **terminal** (the applications' output lines, stdout and stderr), and **one view a mirror** (a file an application wrote, its rows by
   their keys; above the table, the file, its time and when witness read it). New lines and rows are added at the bottom; `p` pauses and
   goes on; `/` filters, sorting, colours and `y` as in a matrix
+- `activity_map`: your own picture moved by the events. Draw an SVG (e.g. with Inkscape) and give the objects to move an `id`; write
+  an `activity.json` beside it, then `activity_map <path>` in the frame (a path under the FS root or `~work/`):
+
+  ```json
+  { "version": 1, "image": "flow.svg",
+    "rules": [
+      { "when": "running:xipe_totec/*/eval", "effects": [{ "target": "eval", "type": "pulse", "color": "#1cc8ff" }] },
+      { "when": "completed:xipe_totec/*/eval", "effects": [{ "target": "eval", "type": "reset" },
+                                                       { "target": "eval", "type": "color", "value": "#22c55e", "for_ms": 3000 }] } ] }
+  ```
+
+  `when` is an address of witness with `*` for any part; every rule that matches is applied, in order. Effects: `color` (`value`),
+  `glow`, `pulse`, `blink` (`color`, `period_ms`), `show`, `hide`, `text` (`value`), `rotate` (`deg`), `travel` (`path`: the id of a
+  path to move along), `reset`; any of them ends by itself after `for_ms`. `r` reads the files again; `n` shows what does not agree:
+  ids the rules name that the picture lacks, rules that never matched, addresses that no rule matched (handy for writing the rules).
+  Scripts, event handlers, links and anything loaded from outside are taken out of the picture, and it is shown sandboxed. What the
+  SVG and activity.json must be (a colour as the `fill` attribute, a travelling object drawn at 0,0 …):
+  [lib/activity/activity-map-page.js](files/lib-activity-activity-map-page.js.md)
 - A mirror is for looking: it may lag the file. Nothing here operates an application — use its own way in
   ([D-activity](files/lib-activity-activity-bus-page.js.md#d-activity))
 

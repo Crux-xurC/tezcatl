@@ -40,7 +40,7 @@ function frame(opts = {}) {
     T, F, bus: {}, recv: (t) => said.push(t), refs: {}, placeOfId: () => null,
     state: () => ({}), setState: () => {}, ctx: {}, store: {}, newId: () => 'x', keep: () => {}, render: () => {},
     enter: () => {}, focusAbs: () => {}, goOn: () => true,
-    code: { skinEx: { handle: () => false, sent: () => {} }, diffNow: () => false, lsp: { handle: notMine }, check: { handle: notMine }, juncture: { handle: notMine }, markdown: { handle: notMine }, image: { handle: notMine }, taskTable: { handle: notMine }, runTable: { handle: notMine }, intentLine: { handle: notMine }, logLine: { handle: notMine }, envLine: { handle: notMine }, minimum: notMine, diff: notMine },
+    code: { skinEx: { handle: () => false, sent: () => {} }, diffNow: () => false, lsp: { handle: notMine }, check: { handle: notMine }, juncture: { handle: notMine }, markdown: { handle: notMine }, image: { handle: notMine }, activityMap: { handle: notMine }, taskTable: { handle: notMine }, runTable: { handle: notMine }, intentLine: { handle: notMine }, logLine: { handle: notMine }, envLine: { handle: notMine }, minimum: notMine, diff: notMine },
     work: { handle: notMine }, catalogP: Promise.resolve(), mine: (c) => !(c && c.remote) || !!opts.active,
   });
   return { lines, said, ran, registered };
