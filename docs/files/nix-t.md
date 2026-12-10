@@ -4,7 +4,9 @@ Starts tezcatl itself (`t`): the pages (:4001) and the relay (:4100), in the for
 emacs-vent and Xipe Totec are started on their own, each by its own entry in the outside tool (Poca's box).
 
 **Decisions homed here**: [D-start-outside](#d-start-outside). The pages are served by `nix/pages.py`, and `local.env` is read from the
-config directory first ([D-read-only-place](lib-relay-settings.exs.md#d-read-only-place)).
+config directory first ([D-read-only-place](lib-relay-settings.exs.md#d-read-only-place)). The package's `bin/tezcatl` is this
+script with its own Elixir, Python and the relay's Hex packages named (`TEZCATL_ELIXIR`, `TEZCATL_PYTHON`, `TEZCATL_PA`); the ports
+and the logs' directory can be moved (`TEZCATL_PAGES_PORT`, `TEZCATL_RELAY_PORT`, `TEZCATL_LOG_DIR`) to run one beside another.
 
 <a id="d-start-outside"></a>
 

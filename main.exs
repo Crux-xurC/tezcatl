@@ -1,3 +1,12 @@
+# the person's PATH back (nix/t keeps it in TEZCATL_USER_PATH): elixir's and erl's start scripts put
+# Erlang's directories first, and every terminal, language server and REPL the relay starts inherits it
+case System.get_env("TEZCATL_USER_PATH") do
+  p when is_binary(p) and p != "" -> System.put_env("PATH", p)
+  _ -> :ok
+end
+
+System.delete_env("TEZCATL_USER_PATH")
+
 {:ok, _} = Application.ensure_all_started(:gun)
 {:ok, _} = Application.ensure_all_started(:cowboy)
 

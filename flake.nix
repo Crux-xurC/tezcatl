@@ -32,8 +32,39 @@
 
       fontsHook = pkgs.lib.optionalString (fonts.xdgDataDirs != "")
         ''export XDG_DATA_DIRS="$XDG_DATA_DIRS:${fonts.xdgDataDirs}"'';
+
+      # The package (D-read-only-place): the tracked files in the store, read-only, started by nix/t
+      # as `tezcatl` ([--no-auth], as `t`). Its own Elixir, Python and the relay's Hex packages are named
+      # by absolute path (TEZCATL_ELIXIR, TEZCATL_PYTHON, TEZCATL_PA -- the Hex packages as -pa for the
+      # relay alone), so the PATH and environment handed to terminals, language servers and Xipe Totec's
+      # REPLs stay the person's. ripgrep, git, language servers, Emacs: the person's own (mict check).
+      tezcatl = pkgs.stdenvNoCC.mkDerivation {
+        pname = "tezcatl";
+        version = "0.1.0";
+        src = self;
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        dontBuild = true;
+        installPhase = ''
+          mkdir -p $out/share/tezcatl $out/bin
+          cp -r . $out/share/tezcatl/
+          pa=""
+          for p in ${pkgs.lib.concatMapStringsSep " " toString relayDeps}; do
+            for e in $p/lib/erlang/lib/*/ebin; do pa="$pa''${pa:+:}$e"; done
+          done
+          makeWrapper $out/share/tezcatl/nix/t $out/bin/tezcatl \
+            --set TEZCATL_ELIXIR ${beamPackages.elixir}/bin/elixir \
+            --set TEZCATL_PYTHON ${pkgs.python3}/bin/python3 \
+            --set TEZCATL_PA "$pa" \
+            --set-default ELIXIR_ERL_OPTIONS "+fnu"
+        '';
+      };
     in
     {
+      packages.${system} = {
+        default = tezcatl;
+        inherit tezcatl;
+      };
+
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = [
           pkgs.python3

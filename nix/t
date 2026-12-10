@@ -38,12 +38,31 @@ STOP_GRACE=10   # seconds a service gets to stop on TERM before KILL
 
 up() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 
+# The package (flake.nix's `tezcatl`) names its own Elixir and Python and the relay's Hex packages
+# (TEZCATL_ELIXIR, TEZCATL_PYTHON, TEZCATL_PA: ebin directories, `:`-separated, given to the relay
+# alone as -pa -- not ERL_LIBS, which every terminal, language server and REPL the relay starts would
+# inherit); none is passed on. In the dev shell they are unset: elixir and python3 from PATH, the Hex
+# packages from the shell's ERL_LIBS.
+# the ports and the logs' directory: TEZCATL_PAGES_PORT, TEZCATL_RELAY_PORT (the relay reads it too),
+# TEZCATL_LOG_DIR -- another set beside a running tezcatl (trying a package); the relay's URL the pages
+# use is config.json's (a copy in the config directory, D-read-only-place)
+pages_port="${TEZCATL_PAGES_PORT:-4001}" relay_port="${TEZCATL_RELAY_PORT:-4100}" log_dir="${TEZCATL_LOG_DIR:-/tmp}"
+export TEZCATL_RELAY_PORT="$relay_port"
+tz_elixir="${TEZCATL_ELIXIR:-elixir}" tz_python="${TEZCATL_PYTHON:-python3}" tz_pa="${TEZCATL_PA:-}"
+unset TEZCATL_ELIXIR TEZCATL_PYTHON TEZCATL_PA
+# the PATH as given: elixir's and erl's start scripts put Erlang's directories first, and the relay puts
+# this back (main.exs) so that terminals, language servers and REPLs get the person's PATH
+export TEZCATL_USER_PATH="$PATH"
+relay_cmd=("$tz_elixir")
+IFS=: read -ra tz_pa_dirs <<<"$tz_pa"
+for d in "${tz_pa_dirs[@]}"; do [ -n "$d" ] && relay_cmd+=(-pa "$d"); done
+
 # One service, its output to its log. `exec` keeps the pid the service's own.
 run_pages() {
-  cd "$TEZCATL_DIR" && exec python3 "$TEZCATL_DIR/nix/pages.py" --bind 127.0.0.1 --directory "$TEZCATL_DIR" 4001 >/tmp/tezcatl-http.log 2>&1
+  cd "$TEZCATL_DIR" && exec "$tz_python" "$TEZCATL_DIR/nix/pages.py" --bind 127.0.0.1 --directory "$TEZCATL_DIR" "$pages_port" >"$log_dir/tezcatl-http.log" 2>&1
 }
 run_relay() {
-  cd "$TEZCATL_DIR" && exec elixir main.exs >/tmp/tezcatl-relay.log 2>&1
+  cd "$TEZCATL_DIR" && exec "${relay_cmd[@]}" main.exs >"$log_dir/tezcatl-relay.log" 2>&1
 }
 
 declare -A NAMES=()
@@ -88,8 +107,8 @@ if [ -z "${POCA_SECRET:-}" ] && [ "${TEZCATL_AUTH:-}" != off ]; then
 fi
 
 busy=""
-up 4001 && busy="$busy :4001(pages)"
-up 4100 && busy="$busy :4100(relay)"
+up "$pages_port" && busy="$busy :$pages_port(pages)"
+up "$relay_port" && busy="$busy :$relay_port(relay)"
 if [ -n "$busy" ]; then
   echo "t: in use:$busy -- nothing started."
   exit 1
@@ -103,7 +122,7 @@ run_pages </dev/null & NAMES[$!]=pages
 run_relay </dev/null & NAMES[$!]=relay
 
 if [ -n "${POCA_SECRET:-}" ]; then auth="authentication on"; else auth="authentication OFF (--no-auth)"; fi
-echo "t: up -- ${NAMES[*]}  http://127.0.0.1:4001/main.html  ($auth; logs /tmp/tezcatl-{http,relay}.log). Ctrl+C stops both."
+echo "t: up -- ${NAMES[*]}  http://127.0.0.1:$pages_port/main.html  ($auth; logs $log_dir/tezcatl-{http,relay}.log). Ctrl+C stops both."
 
 # Report a service that ends on its own (the other keeps running); return
 # when none is left.

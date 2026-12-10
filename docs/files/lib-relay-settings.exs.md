@@ -39,9 +39,23 @@ The config directory is `$TEZCATL_CONFIG_DIR`, else `$XDG_CONFIG_HOME/tezcatl`, 
 - The E2E stack (`test/e2e/stack.sh`) gives the page server and the relay a config directory of their own, so this machine's
   `~/.config/tezcatl/` is never read by the tests
 
+**The package** (`nix build`, `packages.default`: `bin/tezcatl`, 2026-12-10): the tracked files under `share/tezcatl/` in the store,
+started by `nix/t` as `t` is. It names its own Elixir, Python and the relay's Hex packages by absolute path (`TEZCATL_ELIXIR`,
+`TEZCATL_PYTHON`, `TEZCATL_PA`); `nix/t` takes them, passes none on, and gives the person's `PATH` to the relay. Checked from the store
+with a bare `PATH` on ports of its own: the pages, the settings from the config directory, a terminal getting exactly the `PATH` given.
+
+**Only the Nix build does this** (the 2026-12-02 rule: a difference the Nix and the Nix-free version do not share is written down):
+
+- The relay's Hex packages are given to the relay alone as `-pa` (one per `ebin` directory), not as `ERL_LIBS` as the dev shell does:
+  every terminal, language server and Xipe Totec REPL the relay starts would inherit `ERL_LIBS`
+- `nix/t` keeps the `PATH` it was given in `TEZCATL_USER_PATH` and the relay (`main.exs`) puts it back first thing: `elixir`'s and
+  `erl`'s start scripts put Erlang's directories in front, which the relay's children would inherit. In the dev shell this changes
+  nothing visible (Erlang is on the shell's `PATH` already)
+- erlexec (terminals) needs `SHELL` or `USER` in the environment; a start from a login (Poca's box, a terminal) has both
+
 **Not chosen**: a writable copy of the package to run from (the course of 2026-12-01); merging a person's JSON over the shipped one;
 reading settings from the FS root.
 
-**Files**: `lib/relay/settings.exs`, `nix/pages.py`, `nix/t`, `flake.nix` (the dev shell's `local.env`), `main.exs` (`backends.json`),
+**Files**: `lib/relay/settings.exs`, `nix/pages.py`, `nix/t`, `flake.nix` (the package; the dev shell's `local.env`), `main.exs` (`backends.json`),
 `lib/relay/xipe_socket.exs`, `lib/relay/lsp_socket.exs`, `lib/relay/project_env.exs`, `test/relay/settings_test.exs`,
 `test/e2e/stack.sh`.
