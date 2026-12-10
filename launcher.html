@@ -95,7 +95,7 @@
       else if (t === 'input' || t === 'output' || t === 'dialogue-input' ||
                t === 'dialogue-output' || t === 'xterm' || t === 'w_list' ||
                t === 'skin' || t === 'commands' || t === 'nav' ||
-               t === 'code' || t === 'code_editor' || t === 'claude' || t === 'codex' ||
+               t === 'code' || t === 'code_editor' || t === 'claude' || t === 'codex' || t === 'witness' ||
                t === 'killring' || t === 'tree' || t === 'lsp') what = t;
       else if (t === 'term') what = 'xterm';
       else if (t === 'llm') what = 'claude';
@@ -106,7 +106,7 @@
       else bad.push(t);
     });
     if (bad.length) return { error: 'unknown word: ' + bad.join(' ') };
-    if (!what) return { error: 'name a target (input / output / dialogue-input / dialogue-output / xterm / claude / codex / w_list / skin / commands / nav / code / code_editor)' };
+    if (!what) return { error: 'name a target (input / output / dialogue-input / dialogue-output / xterm / claude / codex / witness / w_list / skin / commands / nav / code / code_editor)' };
     return { what: what, how: how };
   }
 
@@ -120,6 +120,7 @@
       what === 'xterm'           ? 'panels/resident/xterm.html' :
       what === 'claude'          ? 'panels/resident/xterm.html?cmd=claude&size=15' :
       what === 'codex'           ? 'panels/resident/xterm.html?cmd=codex&size=15' :
+      what === 'witness'         ? 'panels/resident/xterm.html?cmd=witness%20tui&size=15' :
       what === 'w_list'          ? 'panels/tool/list.html?config=w_list' :
       what === 'commands'        ? 'panels/tool/list.html?config=commands' :
       what === 'nav'             ? 'panels/tool/list.html?config=nav' :
@@ -131,7 +132,7 @@
       what === 'code_editor'         ? 'panels/resident/code_editor.html' :
       'panels/resident/input.html';
     var noName =
-      what === 'xterm' || what === 'claude' || what === 'codex' || what === 'w_list' ||
+      what === 'xterm' || what === 'claude' || what === 'codex' || what === 'witness' || what === 'w_list' ||
       what === 'commands' || what === 'nav' || what === 'killring' || what === 'tree' ||
       what === 'lsp' || what === 'skin';
     if (page.charAt(0) !== '/') page = '/' + page;

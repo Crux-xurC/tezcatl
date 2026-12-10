@@ -62,7 +62,7 @@ Phase 8 — PTY + xterm.js (the design's source of truth: decisions, and what wa
   calls `term.focus()` — the latter runs on every frame `focus` (`panel-frame`'s bus `focus`, posted by `frame-focus.js` when the dock's
   navigation enters a panel), so moving the frame's focus onto the terminal makes it ready to type without a click. Before this it set
   `setFocusTarget(termEl)` only, and a pane entered from the dock stayed deaf until clicked (the iframe's `document.activeElement` was
-  `BODY`, not the textarea). Checked by `test/e2e/frame_xterm_focus.mjs`. The same page is every PTY pane (`xterm`, `claude`, `codex`), so
+  `BODY`, not the textarea). Checked by `test/e2e/frame_xterm_focus.mjs`. The same page is every PTY pane (`xterm`, `claude`, `codex`, `witness`), so
   all gain it.
 
   Decisions (changing them moves things around):

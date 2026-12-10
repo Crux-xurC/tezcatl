@@ -1,0 +1,16 @@
+{
+  "name": "witness_set",
+  "axis": "h",
+  "ratio": [3, 2],
+  "columns": [
+    [
+      ["witness", 1, 1, false, {}]
+    ],
+    [
+      ["activity_bus", 1, 1, false, { "px": 22 }],
+      ["activity_log", 2, 1, false, {}]
+    ]
+  ],
+  "main": "witness",
+  "move": { "log": "activity_log", "bus": "activity_bus" }
+}

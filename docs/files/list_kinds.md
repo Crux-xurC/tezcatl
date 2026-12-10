@@ -27,7 +27,7 @@ Each `list_kinds/<name>.json` declares one list of `panels/tool/list.html?config
   `page` is repo-root-relative (may carry `?config=`); `name:true` means `?name=` is appended (a vent connection, shown in `GET /windows`).
   Keep in sync with the hard-coded map of `launcher.html`. Entries were added as panels came (`code_el_intent`, `intent-skin`, `bookmarks`,
   `daemon`, `claude` → `xterm.html?cmd=claude&size=15` (the per-pane `?size=`; the font is the usual monospace `ui.terminal.fontFamily`),
-  `codex` (`?cmd=codex&size=15`; started if it is on the relay's PATH), and every panel since). `test/list-kinds.test.js` checks the pages
+  `codex` (`?cmd=codex&size=15`; started if it is on the relay's PATH), `witness` (`?cmd=witness tui&size=15`, the same way), and every panel since). `test/list-kinds.test.js` checks the pages
 - **`w_list.json`** — the relay's connection ledger as a list. Source: `GET /windows` (polled). Action: `nav.goto` that window. Remove:
   `DELETE /windows/:id` (`D-ui-commands`, `D-loopback`). Moved from `relay-console/w_list.html`. A WebSocket push instead of polling is
   undecided
