@@ -132,6 +132,8 @@ EOF
     (
       cd "$E2E_DIR/xt"
       export XIPE_TOTEC_LSP=off
+      # Xipe Totec's projects and state in the copy's own tables/, never this machine's ~/.local/share/xipe_totec
+      export XIPE_TOTEC_STATE_DIR="$E2E_DIR/xt/tables"
       elixir main.exs choice project "$E2E_DIR/fsroot/xproj"
       elixir main.exs scan
       elixir main.exs do \
@@ -158,7 +160,7 @@ EOF
   # The database (D-db-backend): local.env's MariaDB account (E2E_DB_USER: another one, e.g. an account made for the
   # tests only), but always its database tezcatl_e2e, never tezcatl.
   start relay bash -c "cd '$tz' && exec nix develop --command env TEZCATL_RELAY_PORT=$RELAY_PORT TEZCATL_VENT_PORT=$VENT_PORT \
-    TEZCATL_CONFIG_DIR='$E2E_DIR/config' TEZCATL_FS_ROOT='$E2E_DIR/fsroot' TEZCATL_MIRROR_DIR='$E2E_DIR/mirror' TEZCATL_WORK_DIR='$E2E_DIR/work' TEZCATL_IDS_DIR='$E2E_DIR/ids' CITLALPOL_STATE='$E2E_DIR/citlalpol' CITLALPOL_RUNTIME='$E2E_DIR/citlalpol-run' TEZCATL_DB_NAME=tezcatl_e2e ${E2E_DB_USER:+TEZCATL_DB_USER='$E2E_DB_USER'} TEZCATL_ALLOWED_ORIGINS=http://127.0.0.1:$PAGES_PORT XIPE_TOTEC_LSP=off \
+    TEZCATL_CONFIG_DIR='$E2E_DIR/config' TEZCATL_FS_ROOT='$E2E_DIR/fsroot' TEZCATL_MIRROR_DIR='$E2E_DIR/mirror' TEZCATL_WORK_DIR='$E2E_DIR/work' TEZCATL_IDS_DIR='$E2E_DIR/ids' CITLALPOL_STATE='$E2E_DIR/citlalpol' CITLALPOL_RUNTIME='$E2E_DIR/citlalpol-run' TEZCATL_DB_NAME=tezcatl_e2e ${E2E_DB_USER:+TEZCATL_DB_USER='$E2E_DB_USER'} TEZCATL_ALLOWED_ORIGINS=http://127.0.0.1:$PAGES_PORT XIPE_TOTEC_LSP=off XIPE_TOTEC_STATE_DIR='$E2E_DIR/xt/tables' \
     TEZCATL_AUTH=off POCA_SECRET='${E2E_SECRET:-}' \
     bash -c \"cd '$E2E_DIR/relay' && exec elixir main.exs\""
   start_fake
