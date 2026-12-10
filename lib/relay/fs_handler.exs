@@ -566,7 +566,7 @@ defmodule FsHandler do
   end
 
   defp root do
-    System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+    TezcatlSettings.fs_root()
   end
 
   # The work place: tezcatl's own temporary files (clones of

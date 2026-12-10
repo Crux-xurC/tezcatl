@@ -1,6 +1,7 @@
 {:ok, _} = Application.ensure_all_started(:gun)
 {:ok, _} = Application.ensure_all_started(:cowboy)
 
+Code.require_file("lib/relay/settings.exs", __DIR__)
 Code.require_file("lib/relay/vent_uplink.exs", __DIR__)
 Code.require_file("lib/relay/allowed_origins.exs", __DIR__)
 Code.require_file("lib/relay/allowed_hosts.exs", __DIR__)
@@ -119,7 +120,7 @@ dispatch =
      ] ++
        # other JSON-RPC servers relayed as /xipe is: one route a name of this
        # machine's backends.json (D-xipe-relay)
-       for(b <- XipeSocket.extra_backends("backends.json"), do: {"/" <> b, XipeSocket, [backend: b]})}
+       for(b <- XipeSocket.extra_backends(TezcatlSettings.path("backends.json")), do: {"/" <> b, XipeSocket, [backend: b]})}
   ])
 
 case :cowboy.start_clear(

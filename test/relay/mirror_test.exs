@@ -1,5 +1,6 @@
 ExUnit.start()
 
+Code.require_file(Path.expand("../../lib/relay/settings.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/allowed_origins.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/fs_validate.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/mirror.exs", __DIR__))

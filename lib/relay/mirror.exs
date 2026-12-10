@@ -419,7 +419,7 @@ defmodule MirrorHandler do
   # the path from the FS root, normalised (no "..", no leading "/") -- the
   # name of the slot and of its file under files/
   defp with_path(q, origin, req, fun) do
-    root = System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+    root = TezcatlSettings.fs_root()
 
     # a leading "/" is the FS root, as lib/code/code-locate.js reads it
     case FsValidate.resolve(root, String.replace(q.("path"), ~r{^/+}, "")) do

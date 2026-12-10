@@ -20,7 +20,8 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `nix/dev-tools.nix` | The development tools on the dev shell's PATH: language servers (`lsp.json` looks commands up on PATH), ripgrep, efm wrappers. |  |
 | [`nix/fonts.nix`](nix-fonts.nix.md) | Native side only (Emacs, terminals): fonts from nixpkgs. |  |
 | [`nix/relay-packages.nix`](nix-relay-packages.nix.md) | The relay's BEAM dependencies built with Nix (cowboy, gun, erlexec …). |  |
-| [`nix/t`](nix-t.md) | Starts tezcatl (`t`): the pages and the relay, in the foreground, opening no browser. | [D-start-outside](nix-t.md#d-start-outside), [D-poca-secret](lib-relay-secret_gate.exs.md#d-poca-secret) |
+| [`nix/t`](nix-t.md) | Starts tezcatl (`t`): the pages and the relay, in the foreground, opening no browser. | [D-start-outside](nix-t.md#d-start-outside), [D-poca-secret](lib-relay-secret_gate.exs.md#d-poca-secret), [D-read-only-place](lib-relay-settings.exs.md#d-read-only-place) |
+| `nix/pages.py` | The page server: the tezcatl directory, with a person's `local/`, fonts and settings files looked up first. | [D-read-only-place](lib-relay-settings.exs.md#d-read-only-place) |
 | `tasks/run/blank.json` | A run_table template (D-run-table) with no rows: run new blank, then o for a row. | [D-run-table](lib-task-run-table.js.md#d-run-table) |
 | `tasks/run/magit_stage.json` | A run_table template (D-run-table) for `run from magit.changed-files`: one row a changed file (section, path), each calling `intent magit.stage-file`. | [D-run-table](lib-task-run-table.js.md#d-run-table), [D-decode-emacs](lib-vent-decode-table.js.md#d-decode-emacs) |
 | `tasks/run_keys.json` | The run_table's keys (D-run-table), under every template: a status, and the prefixes a line of the output begins with to be that status. | [D-run-table](lib-task-run-table.js.md#d-run-table) |
@@ -69,6 +70,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | [`lib/relay/pty_flow.exs`](lib-relay-pty_flow.exs.md) | Back-pressure for one PTY: buffers output and hands the socket one frame per request. | [D-pty-backpressure](lib-relay-pty_flow.exs.md#d-pty-backpressure) |
 | [`lib/relay/pty_socket.exs`](lib-relay-pty_socket.exs.md) | The `/pty` WebSocket: starts a shell in a PTY and passes bytes. | [D-loopback](lib-relay-allowed_origins.exs.md#d-loopback), [D-pty-backpressure](lib-relay-pty_flow.exs.md#d-pty-backpressure), [D-pty-in-elixir](lib-relay-pty_socket.exs.md#d-pty-in-elixir), [D-project-env](lib-relay-project_env.exs.md#d-project-env) |
 | [`lib/relay/pty_validate.exs`](lib-relay-pty_validate.exs.md) | Pure checks of a PTY's command, size and directory. |  |
+| [`lib/relay/settings.exs`](lib-relay-settings.exs.md) | Where the relay finds a settings file (a person's copy first) and the FS root. | [D-read-only-place](lib-relay-settings.exs.md#d-read-only-place) |
 | [`lib/relay/secret_gate.exs`](lib-relay-secret_gate.exs.md) | Poca's secret checked for every route (a cowboy middleware): HTTP by the header `X-Poca-Secret`, a browser's WebSocket by a ticket. | [D-poca-secret](lib-relay-secret_gate.exs.md#d-poca-secret) |
 | [`lib/relay/sql.exs`](lib-relay-sql.exs.md) | A database as a backend: a login's two MyXQL connections and a statement's answer, an intent's books made temporary tables (`Sql`), the ledger of numbered database windows (`DbWindows`), the WebSocket `/sql` of one window (`SqlSocket`) and `GET /sql/windows`. | [D-db-backend](lib-relay-sql.exs.md#d-db-backend) |
 | `lib/relay/ticket_handler.exs` | `GET /ticket`: a one-shot ticket for a page's next WebSocket. | [D-poca-secret](lib-relay-secret_gate.exs.md#d-poca-secret) |
@@ -550,6 +552,7 @@ decisions it takes part in. A record is under this directory; a decision is link
 | `test/radar.test.js` | Lib/skin/radar.js: where a panel is, made a reference; "@" in a line | [D-references](lib-skin-recv-refs.js.md#d-references) |
 | `test/recv-refs.test.js` | Lib/skin/recv-refs.js: what a line of the receiving side points at | [D-references](lib-skin-recv-refs.js.md#d-references), [D-say-side-effects](lib-core-panel-frame.js.md#d-say-side-effects) |
 | `test/relay/citlalpol_records_test.exs` | CitlalpolRecords: the last records first, then what was added, across a new day, never half a line; only `<day>:<offset>` is a cursor. | [D-citlalpol-bus](lib-citlalpol-citlalpol-bus-page.js.md#d-citlalpol-bus) |
+| `test/relay/settings_test.exs` | TezcatlSettings: a person's copy of a settings file replaces the shipped one; the config directory; the FS root defaults to the home directory. | [D-read-only-place](lib-relay-settings.exs.md#d-read-only-place) |
 | `test/relay/allowed_hosts_test.exs` | ExUnit tests of `lib/relay/allowed_hosts.exs`. |  |
 | `test/relay/allowed_origins_test.exs` | ExUnit tests of `lib/relay/allowed_origins.exs`. |  |
 | `test/relay/fs_handler_test.exs` | ExUnit tests of `lib/relay/fs_handler.exs`. | [D-work-place](lib-relay-fs_validate.exs.md#d-work-place) |

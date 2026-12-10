@@ -26,9 +26,13 @@ set -u
 
 TEZCATL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export TEZCATL_DIR
-# this machine's own settings (git-ignored), e.g. TEZCATL_FS_ROOT -- read
-# here too, for a launcher that runs this from another directory
-if [ -f "$TEZCATL_DIR/local.env" ]; then . "$TEZCATL_DIR/local.env"; fi
+# this machine's own settings, e.g. TEZCATL_FS_ROOT (D-read-only-place): local.env in the
+# config directory ($TEZCATL_CONFIG_DIR, else $XDG_CONFIG_HOME/tezcatl), else the one a
+# checkout keeps beside this (git-ignored) -- read here too, for a launcher that runs this
+# from another directory
+tezcatl_config="${TEZCATL_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/tezcatl}"
+if [ -f "$tezcatl_config/local.env" ]; then . "$tezcatl_config/local.env"
+elif [ -f "$TEZCATL_DIR/local.env" ]; then . "$TEZCATL_DIR/local.env"; fi
 
 STOP_GRACE=10   # seconds a service gets to stop on TERM before KILL
 
@@ -36,7 +40,7 @@ up() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 
 # One service, its output to its log. `exec` keeps the pid the service's own.
 run_pages() {
-  cd "$TEZCATL_DIR" && exec python3 -m http.server --bind 127.0.0.1 --directory "$TEZCATL_DIR" 4001 >/tmp/tezcatl-http.log 2>&1
+  cd "$TEZCATL_DIR" && exec python3 "$TEZCATL_DIR/nix/pages.py" --bind 127.0.0.1 --directory "$TEZCATL_DIR" 4001 >/tmp/tezcatl-http.log 2>&1
 }
 run_relay() {
   cd "$TEZCATL_DIR" && exec elixir main.exs >/tmp/tezcatl-relay.log 2>&1

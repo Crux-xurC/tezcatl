@@ -68,7 +68,7 @@ Endpoint ③: let the browser read the server's disk. Two routes then, one modul
         {"name":"config.js","dir":false,"size":2114},
         {"name":"relay","dir":true,"size":0}, ...]}
 
-  `path` is relative to the root (`TEZCATL_FS_ROOT`, default: the relay's cwd -- the repo root when started by `t`). Missing / "" = the
+  `path` is relative to the root (`TEZCATL_FS_ROOT`, default: the home directory -- the relay's cwd until 2026-12-10, [D-read-only-place](lib-relay-settings.exs.md#d-read-only-place)). Missing / "" = the
   root. Sorted dirs-first then by name. Hidden entries (`.` prefix) are included.
 
   ## `GET /fs/read?path=<rel>`  -- a file's bytes
@@ -92,7 +92,7 @@ Endpoint ③: let the browser read the server's disk. Two routes then, one modul
 Record:
 
 - **First made** as read-only ③: the listing JSON and the file bytes (over 5 MiB → 413), the Origin gate and the path check
-  (`fs_validate.exs`); the root is `TEZCATL_FS_ROOT` (default: the relay's cwd); file text never rides vent (`D-files-in-elixir`)
+  (`fs_validate.exs`); the root is `TEZCATL_FS_ROOT` (default: the home directory); file text never rides vent (`D-files-in-elixir`)
 - **Watching through inotify in the relay** was decided once and **dropped**: nothing watches the disk; changes are noticed from bus
   messages and `check update` (`D-logbook`)
 - **Writing** came: `PUT /fs/write` with `x-tezcatl-base`, `DELETE /fs/delete`, `POST /fs/rename`, no directories made in the FS root

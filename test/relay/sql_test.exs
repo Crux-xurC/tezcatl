@@ -3,6 +3,7 @@
 # database windows, values as JSON carries them, answers and failures. Needs
 # no database (the E2E reaches the real one).
 ExUnit.start()
+Code.require_file(Path.expand("../../lib/relay/settings.exs", __DIR__))
 Code.require_file("../../lib/relay/allowed_origins.exs", __DIR__)
 Code.require_file("../../lib/relay/fs_validate.exs", __DIR__)
 Code.require_file("../../lib/relay/fs_handler.exs", __DIR__)

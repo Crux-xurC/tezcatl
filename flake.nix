@@ -53,8 +53,11 @@
           export TEZCATL_DIR="$PWD"
           export ELIXIR_ERL_OPTIONS="+fnu"
 
-          # this machine's own settings (git-ignored), e.g. TEZCATL_FS_ROOT
-          if [ -f "$TEZCATL_DIR/local.env" ]; then . "$TEZCATL_DIR/local.env"; fi
+          # this machine's own settings, e.g. TEZCATL_FS_ROOT: the config directory's
+          # local.env, else the checkout's (git-ignored; D-read-only-place)
+          tezcatl_config="''${TEZCATL_CONFIG_DIR:-''${XDG_CONFIG_HOME:-$HOME/.config}/tezcatl}"
+          if [ -f "$tezcatl_config/local.env" ]; then . "$tezcatl_config/local.env"
+          elif [ -f "$TEZCATL_DIR/local.env" ]; then . "$TEZCATL_DIR/local.env"; fi
           ${fontsHook}
 
           # Run just the relay in the foreground (Ctrl-C to stop). Without

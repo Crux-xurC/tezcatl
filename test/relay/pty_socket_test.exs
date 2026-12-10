@@ -1,6 +1,7 @@
 ExUnit.start(capture_log: true)
 
 {:ok, _} = Application.ensure_all_started(:cowboy)
+Code.require_file(Path.expand("../../lib/relay/settings.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/allowed_origins.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/pty_validate.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/pty_socket.exs", __DIR__))

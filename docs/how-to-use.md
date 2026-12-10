@@ -54,8 +54,8 @@ cd /path/to/xipe_totec && elixir main.exs start --port 4200 \
 - Logs: `/tmp/tezcatl-{http,relay}.log`
 <!-- /env:nix -->
 - Xipe Totec exits at once unless a project was chosen first with `xipe choice project <path>` (§8)
-- The files Tezcatl can touch are under `TEZCATL_FS_ROOT`; every path is written from there (set it in `local.env`, read by the dev
-  shell)
+- The files Tezcatl can touch are under `TEZCATL_FS_ROOT` (default: your home directory); every path is written from there (set it in
+  `local.env`, read by `t` and the dev shell)
 - From another machine, forward the same port numbers: `ssh -L 4001:127.0.0.1:4001 -L 4100:127.0.0.1:4100 <host>`
 
 ---
@@ -988,7 +988,10 @@ closing the panel leaves the work's terminals running, and the next `witness` co
 
 ## 10. Settings files
 
-Tezcatl (at the top of the repository):
+Tezcatl (at the top of the repository). Your own copy of one of these files, under the same name in `~/.config/tezcatl/`
+(`$TEZCATL_CONFIG_DIR`, else `$XDG_CONFIG_HOME/tezcatl`), replaces the shipped one as a whole; so do `local/` there, `local.env` and
+the relay's `backends.json` / `<backend>.json`, and fonts in `~/.local/share/tezcatl/fonts/`. Kept beside the pages, as before, they
+still work ([D-read-only-place](files/lib-relay-settings.exs.md#d-read-only-place)):
 
 | File | What |
 |---|---|
@@ -998,7 +1001,7 @@ Tezcatl (at the top of the repository):
 | `project_env.json` | marker → the command that prints a project's environment and its format (`env`, `nix`), `timeoutMs` |
 | `xipe.json` | where Xipe Totec is (`connect`: `host`, `port`) |
 | `compile.json` | language → its compile command |
-| `local.env` | this machine's environment variables (`TEZCATL_FS_ROOT` …); not in git |
+| `local.env` | this machine's environment variables (`TEZCATL_FS_ROOT` …); not in git (best in `~/.config/tezcatl/`) |
 | `work.json` | the work shown by `work list` (pairs of start and end messages) |
 | `tasks/` | the task_table's columns, the run_table's keys and templates |
 | `skins/`, `blocks/`, `thema/`, `docks/` | saved frames, how panels are dressed, the bands' looks, the dock's layouts (yours under `local/`) |
@@ -1007,7 +1010,7 @@ In the work place `~work/` (`$XDG_STATE_HOME/tezcatl/work`, outside every projec
 `dict.json` (the dictionary) — `dataFile` in `list_kinds/slots.json` / `list_kinds/dict.json` names another file (a path from the FS
 root, e.g. to keep it in a project's git). Tasks are notes' tables and their books (`~work/books/`).
 
-Main environment variables: `TEZCATL_FS_ROOT` (the root of files), `TEZCATL_RELAY_PORT`, `TEZCATL_ALLOWED_ORIGINS` (opened on other
+Main environment variables: `TEZCATL_FS_ROOT` (the root of files; default: the home directory), `TEZCATL_CONFIG_DIR` (your settings), `TEZCATL_RELAY_PORT`, `TEZCATL_ALLOWED_ORIGINS` (opened on other
 ports), `TEZCATL_MIRROR_DIR`, `TEZCATL_WORK_DIR`, `XIPE_TOTEC_PORT`, `XIPE_TOTEC_LSP=off` (scan without a language server).
 
 <!-- env:nix -->

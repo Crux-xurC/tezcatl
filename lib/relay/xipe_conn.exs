@@ -89,7 +89,7 @@ defmodule XipeConn do
       # same defaults main.exs / LspSocket use for the relay's port and file root
       relay = %{
         port: System.get_env("TEZCATL_RELAY_PORT") || "4100",
-        fs_root: System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+        fs_root: TezcatlSettings.fs_root()
       }
 
       argv = prefix ++ Enum.map(XipeConfig.spawn_args(project, relay), &String.to_charlist/1)

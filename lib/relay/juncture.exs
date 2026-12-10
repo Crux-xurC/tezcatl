@@ -427,7 +427,7 @@ defmodule JunctureHandler do
 
   # the path from the FS root, normalised (as /mirror reads it)
   defp with_path(q, origin, req, fun) do
-    root = System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+    root = TezcatlSettings.fs_root()
     p = String.replace(q.("path"), ~r{^/+}, "")
 
     if String.starts_with?(p, FsValidate.work_prefix()) do

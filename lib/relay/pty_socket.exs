@@ -108,7 +108,7 @@ defmodule PtySocket do
   # "env": {"path": <from the FS root>} -- the project around that path: its
   # environment (D-project-env) and its root as the directory
   defp handle_start(%{"env" => %{"path" => path}} = msg, state) when is_binary(path) do
-    fs_root = System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+    fs_root = TezcatlSettings.fs_root()
 
     with {:ok, abs} <- FsValidate.resolve(fs_root, path),
          true <- File.exists?(abs) || {:error, "#{path} does not exist"} do

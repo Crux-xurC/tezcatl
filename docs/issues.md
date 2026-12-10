@@ -122,7 +122,8 @@ Open:
   Poca's secret row with it) for Tezcatl, then Xipe Totec; then tezcatlipoca's lock and commands. Poca's packaging starts from sorting out CEF's dependencies (tried
   once and left for now). Places that assume Nix are marked `<!-- env:nix -->` in the documents,
   to be revised for tezcatlipoca — `grep -rn "env:" docs README.md`
-- **Running from a read-only place: tezcatlipoca with Nix** (a proposal under consideration, 2026-12-01; not decided). With CEF in
+- **Running from a read-only place: tezcatlipoca with Nix** (proposed 2026-12-01; **Tezcatl's side done 2026-12-10**:
+  [D-read-only-place](files/lib-relay-settings.exs.md#d-read-only-place); the package and mict are next). With CEF in
   nixpkgs, Poca, forbidden and zoozve build as Nix packages (their flakes, not yet pushed), so tezcatlipoca could also be one flake
   pulling the repositories together. A package lives in the read-only Nix store, so Tezcatl must not write into its own directory, or
   read a person's own files from it. The course (crux): change Tezcatl's behaviour rather than copy it somewhere writable. What is to
@@ -132,12 +133,12 @@ Open:
   | What | Today | Proposed |
   |---|---|---|
   | The dictionary `dict.json`, the tree skin's slots `tree.json` (written) | **Done 2026-12-01**: `~work/dict.json`, `~work/tree.json` ([D-dictionary](files/lib-list-dict.js.md#d-dictionary), "Where the data lives"); before, relative, so at the top of the FS root | — |
-  | `local/` (a person's skins, thema, docks, blocks, syntheses, `list_kinds/panels_and_skins.json`; read by the pages as siblings) | In the repository, git-ignored | `$XDG_CONFIG_HOME/tezcatl/local/`, served at `/local/` by the page server |
-  | `backends.json` (the relay's extra Xipe backends) | Read from the relay's working directory | `$XDG_CONFIG_HOME/tezcatl/backends.json` |
-  | `local.env` (this machine's variables) | Sourced by the devShell and `nix/t` from the repository | `$XDG_CONFIG_HOME/tezcatl/local.env`; the package's starter sources it |
-  | The FS root's default | `TEZCATL_FS_ROOT`, else the relay's working directory — the package's own directory in the store | To decide: `$HOME`, or refuse to start without one |
-  | `fonts/` (Senobi Gothic, never distributed) | Beside the pages | As today: the package has none and `lib/core/fonts.css` falls back to `local()`; whether a person's `$XDG_DATA_HOME/tezcatl/fonts/` is served instead is open |
-  | Shipped settings a person may edit (`lsp.json`, `project_env.json`, `config.json`, `citlalpol.json` …) | Edited in place | To decide: read-only shipped defaults with an override under `$XDG_CONFIG_HOME/tezcatl/`, or left as they are |
+  | `local/` (a person's skins, thema, docks, blocks, syntheses, `list_kinds/panels_and_skins.json`; read by the pages as siblings) | **Done 2026-12-10**: `$XDG_CONFIG_HOME/tezcatl/local/` first, served at `/local/` by `nix/pages.py`; the repository's still read | — |
+  | `backends.json` (the relay's extra Xipe backends) | **Done 2026-12-10**: `$XDG_CONFIG_HOME/tezcatl/backends.json` first (and `<backend>.json`) | — |
+  | `local.env` (this machine's variables) | **Done 2026-12-10**: `$XDG_CONFIG_HOME/tezcatl/local.env` first, by the devShell and `nix/t` | — |
+  | The FS root's default | **Done 2026-12-10**: `TEZCATL_FS_ROOT`, else the home directory | — |
+  | `fonts/` (Senobi Gothic, never distributed) | **Done 2026-12-10**: `$XDG_DATA_HOME/tezcatl/fonts/` first, served at `/fonts/`; else beside the pages, else `local()` | — |
+  | Shipped settings a person may edit (`lsp.json`, `project_env.json`, `config.json`, `citlalpol.json` …) | **Done 2026-12-10**: the shipped ones are defaults; a copy under `$XDG_CONFIG_HOME/tezcatl/` replaces one whole | — |
 
   What a package carries and what comes from the person: Erlang, Elixir and the relay's Hex packages are Tezcatl's own and are in the
   package, called by absolute path, so that the `PATH` handed to terminals, language servers and Xipe Totec's REPLs stays the person's (forbidden's

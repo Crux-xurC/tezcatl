@@ -47,9 +47,9 @@ defmodule ProjectEnv do
   `{:error, reason}` (the file is broken).
   """
   def where(dir) do
-    fs_root = System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+    fs_root = TezcatlSettings.fs_root()
 
-    with {:ok, cfg} <- ProjectEnvConfig.read(File.cwd!()) do
+    with {:ok, cfg} <- ProjectEnvConfig.read(Path.dirname(TezcatlSettings.path("project_env.json"))) do
       case ProjectEnvConfig.locate(dir, cfg.entries, fs_root) do
         {:ok, root, entry} -> {:ok, %{root: root, entry: entry, timeout_ms: cfg.timeout_ms}}
         :none -> :none

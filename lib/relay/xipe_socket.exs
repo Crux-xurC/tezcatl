@@ -186,7 +186,7 @@ defmodule XipeSocket do
 
   defp read_config(backend) do
     file = config_file(backend)
-    path = Path.join(File.cwd!(), file)
+    path = TezcatlSettings.path(file)
 
     case File.read(path) do
       {:ok, bytes} ->

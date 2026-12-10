@@ -3,7 +3,8 @@
 Starts tezcatl itself (`t`): the pages (:4001) and the relay (:4100), in the foreground. It opens no browser and starts no backend;
 emacs-vent and Xipe Totec are started on their own, each by its own entry in the outside tool (Poca's box).
 
-**Decisions homed here**: [D-start-outside](#d-start-outside)
+**Decisions homed here**: [D-start-outside](#d-start-outside). The pages are served by `nix/pages.py`, and `local.env` is read from the
+config directory first ([D-read-only-place](lib-relay-settings.exs.md#d-read-only-place)).
 
 <a id="d-start-outside"></a>
 

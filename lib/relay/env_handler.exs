@@ -86,7 +86,7 @@ defmodule EnvHandler do
 
   # a path from the FS root -> {:ok, where} | {:none, reason} | {:error, reason}
   defp project_of(path) do
-    fs_root = System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+    fs_root = TezcatlSettings.fs_root()
 
     with {:ok, abs} <- FsValidate.resolve(fs_root, path),
          true <- File.exists?(abs) || {:error, "#{path} does not exist"} do

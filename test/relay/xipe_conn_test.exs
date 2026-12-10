@@ -2,6 +2,7 @@ ExUnit.start(capture_log: true)
 
 {:ok, _} = Application.ensure_all_started(:cowboy)
 {:ok, _} = Application.ensure_all_started(:gun)
+Code.require_file(Path.expand("../../lib/relay/settings.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/allowed_origins.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/xipe_config.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/xipe_conn.exs", __DIR__))

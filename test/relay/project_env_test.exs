@@ -1,5 +1,6 @@
 ExUnit.start()
 
+Code.require_file(Path.expand("../../lib/relay/settings.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/project_env_config.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/project_env.exs", __DIR__))
 

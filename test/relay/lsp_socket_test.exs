@@ -13,6 +13,7 @@ end
 
 for f <- ~w(allowed_origins fs_validate lsp_config lsp_framing),
     do: Code.require_file(Path.expand("../../lib/relay/#{f}.exs", __DIR__))
+Code.require_file(Path.expand("../../lib/relay/settings.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/lsp_server.exs", __DIR__))
 Code.require_file(Path.expand("../../lib/relay/lsp_socket.exs", __DIR__))
 

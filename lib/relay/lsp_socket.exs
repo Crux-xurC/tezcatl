@@ -91,7 +91,7 @@ defmodule LspSocket do
 
   defp do_attach(%{"path" => path, "lang" => lang} = msg, state)
        when is_binary(path) and is_binary(lang) do
-    fs_root = System.get_env("TEZCATL_FS_ROOT") || File.cwd!()
+    fs_root = TezcatlSettings.fs_root()
 
     with {:ok, doc} <- read_lsp_json(),
          {:ok, cfg} <- LspConfig.normalize(doc),
@@ -216,7 +216,7 @@ defmodule LspSocket do
   end
 
   defp read_lsp_json do
-    path = Path.join(File.cwd!(), "lsp.json")
+    path = TezcatlSettings.path("lsp.json")
 
     case File.read(path) do
       {:ok, bytes} ->

@@ -145,7 +145,11 @@ EOF
     echo "stack.sh: no xipe_totec at $XIPE_TOTEC_DIR -- root \".\" will not work" >&2
   fi
 
-  start pages python3 -m http.server --bind 127.0.0.1 --directory "$E2E_DIR/pages" "$PAGES_PORT"
+  # the page server and the relay look for a person's settings in a config directory of their own
+  # (D-read-only-place): an empty one here, never this machine's ~/.config/tezcatl
+  mkdir -p "$E2E_DIR/config" "$E2E_DIR/xdg-data"
+  start pages env TEZCATL_CONFIG_DIR="$E2E_DIR/config" XDG_DATA_HOME="$E2E_DIR/xdg-data" \
+    python3 "$tz/nix/pages.py" --bind 127.0.0.1 --directory "$E2E_DIR/pages" "$PAGES_PORT"
   # The settings go *inside* `nix develop --command`, after the shellHook: the
   # hook sources this machine's local.env (e.g. TEZCATL_FS_ROOT=~/projects),
   # which would otherwise replace them and point the test relay at real files
@@ -154,7 +158,7 @@ EOF
   # The database (D-db-backend): local.env's MariaDB account (E2E_DB_USER: another one, e.g. an account made for the
   # tests only), but always its database tezcatl_e2e, never tezcatl.
   start relay bash -c "cd '$tz' && exec nix develop --command env TEZCATL_RELAY_PORT=$RELAY_PORT TEZCATL_VENT_PORT=$VENT_PORT \
-    TEZCATL_FS_ROOT='$E2E_DIR/fsroot' TEZCATL_MIRROR_DIR='$E2E_DIR/mirror' TEZCATL_WORK_DIR='$E2E_DIR/work' TEZCATL_IDS_DIR='$E2E_DIR/ids' CITLALPOL_STATE='$E2E_DIR/citlalpol' CITLALPOL_RUNTIME='$E2E_DIR/citlalpol-run' TEZCATL_DB_NAME=tezcatl_e2e ${E2E_DB_USER:+TEZCATL_DB_USER='$E2E_DB_USER'} TEZCATL_ALLOWED_ORIGINS=http://127.0.0.1:$PAGES_PORT XIPE_TOTEC_LSP=off \
+    TEZCATL_CONFIG_DIR='$E2E_DIR/config' TEZCATL_FS_ROOT='$E2E_DIR/fsroot' TEZCATL_MIRROR_DIR='$E2E_DIR/mirror' TEZCATL_WORK_DIR='$E2E_DIR/work' TEZCATL_IDS_DIR='$E2E_DIR/ids' CITLALPOL_STATE='$E2E_DIR/citlalpol' CITLALPOL_RUNTIME='$E2E_DIR/citlalpol-run' TEZCATL_DB_NAME=tezcatl_e2e ${E2E_DB_USER:+TEZCATL_DB_USER='$E2E_DB_USER'} TEZCATL_ALLOWED_ORIGINS=http://127.0.0.1:$PAGES_PORT XIPE_TOTEC_LSP=off \
     TEZCATL_AUTH=off POCA_SECRET='${E2E_SECRET:-}' \
     bash -c \"cd '$E2E_DIR/relay' && exec elixir main.exs\""
   start_fake
