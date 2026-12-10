@@ -143,7 +143,9 @@ defmodule PtySocket do
   # directory (nil: the message's "cwd"); frames: said before the shell's output
   defp start_with(msg, result, at, frames, state) do
     {env, path} = ProjectEnv.exec_of(result)
-    cwd = if at, do: at, else: Map.get(msg, "cwd")
+    # no directory asked for: TEZCATL_TERM_DIR, else the FS root -- never the relay's own directory,
+    # a store path in the package (D-read-only-place)
+    cwd = at || Map.get(msg, "cwd") || TezcatlSettings.term_dir()
 
     with :ok <- ensure_exec(),
          {:ok, argv} <- PtyValidate.validate_cmd(Map.get(msg, "cmd"), if(result, do: path)),

@@ -12,7 +12,8 @@ erlexec or a PTY; real PTYs belong to live E2E. That line is the reason for the 
 **Pitfalls** — `validate_cmd/1` resolves `cmd[0]` on PATH with `System.find_executable/1` and errors if absent — the consequence of taking
 argv as an array to avoid shell expansion (`D-pty-in-elixir`): it does once what the shell's `$PATH` search would. `validate_size/2`'s
 `@max_dim = 65_535` comes from the kernel's winsize fields being unsigned short. `validate_cwd(nil)` is `{:ok, []}` (no `:cd`, erlexec's
-default — usually where the relay started), while `""` fails (`File.dir?("") == false`): `nil` and `""` differ.
+default: where the relay started; `PtySocket` no longer sends `nil`: a start without `cwd` gets `TezcatlSettings.term_dir/0`,
+2026-12-10), while `""` fails (`File.dir?("") == false`): `nil` and `""` differ.
 
 *Verified 2026-09-06.*
 

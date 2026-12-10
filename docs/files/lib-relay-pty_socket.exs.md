@@ -79,7 +79,7 @@ cowboy_websocket handler for the PTY path (`/pty`). Phase 8.
                        no matter how fast the child writes (PTY backpressure,
                        item ③). Overload past the cap sheds with a RIS reset.
     * text frame    -- a JSON control message, parsed. Four kinds:
-        start  (browser -> relay)  cmd (array of strings) / cols / rows / cwd?
+        start  (browser -> relay)  cmd (array of strings) / cols / rows / cwd?  (none: TEZCATL_TERM_DIR, else the FS root)
         resize (browser -> relay)  cols / rows
         exit   (relay -> browser)  code    -- child exited; sent just before close
         error  (relay -> browser)  reason  -- start was received but no PTY could

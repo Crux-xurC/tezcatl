@@ -22,6 +22,7 @@ tree skin's slots in `~work/` since 2026-12-01). What a person keeps is now look
 | `fonts/` (Senobi Gothic, never distributed), served at `/fonts/` | `$XDG_DATA_HOME/tezcatl/fonts/`, else the tezcatl directory's `fonts/` |
 | `local.env` (this machine's variables), sourced by `nix/t`, `nix/db` and the dev shell | the config directory's, else the tezcatl directory's |
 | The FS root | `TEZCATL_FS_ROOT`, else **the home directory** (was: the relay's directory) |
+| Where a terminal starts when its page asks for no directory | `TEZCATL_TERM_DIR`, else the FS root (was: the relay's directory) |
 
 The config directory is `$TEZCATL_CONFIG_DIR`, else `$XDG_CONFIG_HOME/tezcatl`, else `~/.config/tezcatl`.
 
@@ -32,6 +33,10 @@ The config directory is `$TEZCATL_CONFIG_DIR`, else `$XDG_CONFIG_HOME/tezcatl`, 
 - **The FS root's default is the home directory**, not the relay's directory: in a package that directory is a store path, not the
   person's files. Refusing to start without `TEZCATL_FS_ROOT` was the other choice; the home directory is what a person opening files
   expects
+- **A terminal asked for no directory starts in `TEZCATL_TERM_DIR`, else the FS root** (2026-12-10, crux), not in the relay's
+  directory: from the package that is a store path, and a program that keeps things per directory (Claude Code's history, which
+  `/resume` lists) found itself in a new place. `TEZCATL_TERM_DIR` (`local.env`) keeps the directory a person's terminals have
+  always started in
 - **The page server is `nix/pages.py`** (python's `http.server` with the lookups above), not `python3 -m http.server`, which serves one
   directory only. Only the names listed are looked up at the top; anything else is served from the tezcatl directory as before (so
   `backends.json`, never fetched by the pages, is not served from the config directory). A path that would leave `local/` or `fonts/`

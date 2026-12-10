@@ -1010,7 +1010,7 @@ In the work place `~work/` (`$XDG_STATE_HOME/tezcatl/work`, outside every projec
 `dict.json` (the dictionary) — `dataFile` in `list_kinds/slots.json` / `list_kinds/dict.json` names another file (a path from the FS
 root, e.g. to keep it in a project's git). Tasks are notes' tables and their books (`~work/books/`).
 
-Main environment variables: `TEZCATL_FS_ROOT` (the root of files; default: the home directory), `TEZCATL_CONFIG_DIR` (your settings), `TEZCATL_RELAY_PORT`, `TEZCATL_ALLOWED_ORIGINS` (opened on other
+Main environment variables: `TEZCATL_FS_ROOT` (the root of files; default: the home directory), `TEZCATL_CONFIG_DIR` (your settings), `TEZCATL_TERM_DIR` (where a terminal starts; default: the root of files), `TEZCATL_RELAY_PORT`, `TEZCATL_ALLOWED_ORIGINS` (opened on other
 ports), `TEZCATL_MIRROR_DIR`, `TEZCATL_WORK_DIR`, `XIPE_TOTEC_PORT`, `XIPE_TOTEC_LSP=off` (scan without a language server).
 
 <!-- env:nix -->
