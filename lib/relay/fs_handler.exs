@@ -1,5 +1,6 @@
 Code.require_file("fs_grep.exs", __DIR__)
 Code.require_file("fs_atomic.exs", __DIR__)
+Code.require_file("constituent.exs", __DIR__)
 
 defmodule FsHandler do
   require Logger
@@ -109,7 +110,7 @@ defmodule FsHandler do
   end
 
   defp handle("GET", "/fs/read", path_q, origin, req) do
-    case locate(path_q) do
+    case locate_cons(path_q, :read) do
       {:error, reason} ->
         json(400, ~s({"error":) <> jstr(reason) <> "}", origin, req)
 
@@ -143,7 +144,10 @@ defmodule FsHandler do
         :cowboy_req.reply(403, %{"content-type" => "text/plain"}, "forbidden origin\n", req)
 
       :ok ->
-        case locate(path_q) do
+        case locate_cons(path_q, :write) do
+          {:error, :not_editable, r} ->
+            json(403, IO.iodata_to_binary(:json.encode(%{"error" => "#{r["id"]} is not editable here (its edit column; cons edit #{r["id"]} edit true)", "code" => "not_editable"})), origin, req)
+
           {:error, reason} ->
             json(400, ~s({"error":) <> jstr(reason) <> "}", origin, req)
 
@@ -203,7 +207,7 @@ defmodule FsHandler do
   # "base":null. Asked only when a person asks (check update, code_diff's
   # header): nothing polls it.
   defp handle("GET", "/fs/stat", path_q, origin, req) do
-    case locate(path_q) do
+    case locate_cons(path_q, :read) do
       {:error, reason} ->
         json(400, ~s({"error":) <> jstr(reason) <> "}", origin, req)
 
@@ -334,7 +338,8 @@ defmodule FsHandler do
   defp write_file(abs, which, path_q, origin, req) do
     # the work place is tezcatl's own: its directories are made as needed
     # (a clone keeps the path of its file). The FS root's never are.
-    if which == :work, do: File.mkdir_p(Path.dirname(abs))
+    # A constituent's place is the table's (D-constituent): made too.
+    if which in [:work, :cons], do: File.mkdir_p(Path.dirname(abs))
 
     cond do
       File.dir?(abs) ->
@@ -628,8 +633,29 @@ defmodule FsHandler do
     end
   end
 
-  # the work place is there from the first time it is named
+  # A settings file of the constituent table (D-constituent): ~cons/<id>/<file>,
+  # for /fs/read, /fs/stat (mode :read) and /fs/write (:write) only -> {:ok, abs, :cons}
+  # | {:error, why} | {:error, :not_editable, row}; any other path as locate/1.
+  defp locate_cons(path_q, mode) do
+    case Constituent.locate(path_q, mode) do
+      :not_cons -> locate(path_q)
+      {:ok, abs, _row} -> {:ok, abs, :cons}
+      other -> other
+    end
+  end
+
+  # the work place is there from the first time it is named; a constituent's
+  # file is only read, stat'ed and written (locate_cons), never listed, moved,
+  # deleted or cloned
   defp locate(path_q) do
+    if path_q == Constituent.prefix() or String.starts_with?(path_q, Constituent.prefix() <> "/") do
+      {:error, "a constituent file (~cons/...) is only read and written"}
+    else
+      locate_root(path_q)
+    end
+  end
+
+  defp locate_root(path_q) do
     case FsValidate.locate(root(), work_root(), path_q) do
       {:ok, _abs, :work} = ok ->
         File.mkdir_p(work_root())
@@ -641,6 +667,7 @@ defmodule FsHandler do
   end
 
   defp base_abs(:work), do: work_root()
+  defp base_abs(:cons), do: "/"
   defp base_abs(:root), do: root_abs()
 
   # Absolute, expanded root -- exposed to GET /fs so a browser-side consumer

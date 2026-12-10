@@ -33,6 +33,7 @@
   { "id": "compile.run" },
   { "id": "compile.run-nix" },
   { "id": "agenda.open", "keys": "C-c a" },
+  { "id": "constituent.look" },
   { "id": "db.tables" },
   { "id": "db.magit-section" }
 ]

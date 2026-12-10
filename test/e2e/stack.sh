@@ -111,7 +111,7 @@ up() {
   sed "s#ws://127.0.0.1:4100#ws://127.0.0.1:$RELAY_PORT#g" "$tz/config.json" >"$E2E_DIR/pages/config.json"
 
   # relay: this repo's code, its own cwd (xipe.json is read from the cwd)
-  ln -s "$tz/lib" "$tz/main.exs" "$tz/lsp.json" "$E2E_DIR/relay/"
+  ln -s "$tz/lib" "$tz/main.exs" "$tz/lsp.json" "$tz/constituent.json" "$tz/config.json" "$E2E_DIR/relay/"
   cat >"$E2E_DIR/relay/xipe.json" <<EOF
 { ".":    { "mode": "spawn", "installDir": "$E2E_DIR/xt", "command": ["elixir", "main.exs", "serve"], "port": $XIPE_PORT },
   "fake": { "mode": "connect", "host": "127.0.0.1", "port": $FAKE_XIPE_PORT } }
@@ -157,11 +157,14 @@ EOF
   # which would otherwise replace them and point the test relay at real files
   # (TEZCATL_MIRROR_DIR, TEZCATL_WORK_DIR and TEZCATL_IDS_DIR too: the copies, the work place and the id lists of the tests stay in $E2E_DIR;
   # CITLALPOL_STATE / CITLALPOL_RUNTIME: Citlalpol's records the scenarios write there, never this machine's own).
+  # The XDG directories too: the constituent table's places ($XDG_CONFIG_HOME/... -- D-constituent) are then
+  # in $E2E_DIR, never this machine's ~/.config.
   # The database (D-db-backend): local.env's MariaDB account (E2E_DB_USER: another one, e.g. an account made for the
   # tests only), but always its database tezcatl_e2e, never tezcatl.
   start relay bash -c "cd '$tz' && exec nix develop --command env TEZCATL_RELAY_PORT=$RELAY_PORT TEZCATL_VENT_PORT=$VENT_PORT \
     TEZCATL_CONFIG_DIR='$E2E_DIR/config' TEZCATL_FS_ROOT='$E2E_DIR/fsroot' TEZCATL_MIRROR_DIR='$E2E_DIR/mirror' TEZCATL_WORK_DIR='$E2E_DIR/work' TEZCATL_IDS_DIR='$E2E_DIR/ids' CITLALPOL_STATE='$E2E_DIR/citlalpol' CITLALPOL_RUNTIME='$E2E_DIR/citlalpol-run' TEZCATL_DB_NAME=tezcatl_e2e ${E2E_DB_USER:+TEZCATL_DB_USER='$E2E_DB_USER'} TEZCATL_ALLOWED_ORIGINS=http://127.0.0.1:$PAGES_PORT XIPE_TOTEC_LSP=off XIPE_TOTEC_STATE_DIR='$E2E_DIR/xt/tables' \
     TEZCATL_AUTH=off POCA_SECRET='${E2E_SECRET:-}' \
+    XDG_CONFIG_HOME='$E2E_DIR/xdg-config' XDG_DATA_HOME='$E2E_DIR/xdg-data' XDG_STATE_HOME='$E2E_DIR/xdg-state' XDG_CACHE_HOME='$E2E_DIR/xdg-cache' \
     bash -c \"cd '$E2E_DIR/relay' && exec elixir main.exs\""
   start_fake
   local_start

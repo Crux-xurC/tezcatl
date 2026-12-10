@@ -38,6 +38,22 @@
       "result": { "via": "none", "shape": "none" },
       "idempotent": false,
       "notes": "prefix is an extra field only lib/vent/compile-intent.js reads (not resolver.js). The prefix is put in front of the argv, which is then made into one shell line (argv joining, not a string template, so the command's quoting needs no second thought)."
+    },
+    {
+      "id": "constituent.look",
+      "title": "A cell of the constituent table",
+      "desc": "The value of one cell of the settings files' table (D-constituent): <id>'s <column> (a name -- id provider file xdg path desc state share edit -- or 1..9), asked of the relay (GET /constituent?id=). Nothing is changed. `cons look` and `cons open` (the edit column, before opening) ask through it.",
+      "needs": [],
+      "params": [
+        { "name": "id", "type": "string", "required": true, "from": { "kind": "user-input" }, "doc": "a row's id (cons lists them)" },
+        { "name": "column", "type": "string", "required": true, "from": { "kind": "user-input" }, "doc": "a column's name, or its number 1..9" }
+      ],
+      "locals": {},
+      "emacs": { "kind": "none" },
+      "browser": { "backend": "constituent", "answers": true, "post": { "refresh": [] } },
+      "result": { "via": "none", "shape": "json" },
+      "idempotent": true,
+      "notes": "Answers {id, column, value} (lib/view/constituent-intent.js); browser.answers makes the input panel wait for it and send it in intent.ran."
     }
   ]
 }

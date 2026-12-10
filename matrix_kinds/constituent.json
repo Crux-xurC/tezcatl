@@ -1,0 +1,10 @@
+{
+  "name": "constituent",
+  "desc": "the settings files of the tools you use (D-constituent): cons look / view / open / edit / add; v, radar, then cons open @",
+  "source": { "relay": "/constituent" },
+  "from": "rows",
+  "id": "id",
+  "ids": "constituent",
+  "type": "settings file",
+  "columns": ["id", "provider", "file", "xdg", "path", "desc", "state", "share", "edit"]
+}

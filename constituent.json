@@ -1,0 +1,26 @@
+{
+  "rows": [
+    { "id": "tezcatl.config", "provider": "tezcatl", "file": "config.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/config.json", "shipped": "config.json",
+      "desc": "the pages' settings: connections (the relay, Emacs), terminals (pty), the launcher, UI keys (lead bindings). A copy here replaces the shipped one whole", "share": true, "edit": true },
+    { "id": "tezcatl.code", "provider": "tezcatl", "file": "code.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/code.json", "shipped": "code.json",
+      "desc": "code_editor: languages (extensions), keymap and keys, font, autosave, mirror, juncture, LSP timeouts", "share": true, "edit": true },
+    { "id": "tezcatl.lsp", "provider": "tezcatl", "file": "lsp.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/lsp.json", "shipped": "lsp.json",
+      "desc": "the language servers per language (the command; it must be on PATH)", "share": true, "edit": true },
+    { "id": "tezcatl.compile", "provider": "tezcatl", "file": "compile.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/compile.json", "shipped": "compile.json",
+      "desc": "compile.run: the compile command per language, and where it runs", "share": true, "edit": true },
+    { "id": "tezcatl.project_env", "provider": "tezcatl", "file": "project_env.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/project_env.json", "shipped": "project_env.json",
+      "desc": "how a project's environment is got (flake.nix, .envrc, mise ...): the marker and the command", "share": true, "edit": true },
+    { "id": "tezcatl.work", "provider": "tezcatl", "file": "work.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/work.json", "shipped": "work.json",
+      "desc": "work list: the pairs of bus messages that start and end a process, and how long to wait", "share": true, "edit": true },
+    { "id": "tezcatl.xipe", "provider": "tezcatl", "file": "xipe.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/xipe.json", "shipped": "xipe.json",
+      "desc": "the Xipe Totec projects the pages talk to (\".\": the project of the input line)", "share": true, "edit": true },
+    { "id": "tezcatl.citlalpol", "provider": "tezcatl", "file": "citlalpol.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/citlalpol.json", "shipped": "citlalpol.json",
+      "desc": "the Citlalpol panels: its documents, how often to look, what is kept, glyphs and earths", "share": true, "edit": true },
+    { "id": "tezcatl.backends", "provider": "tezcatl", "file": "backends.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/backends.json",
+      "desc": "the relay's backends besides Xipe Totec (witness ...) and their addresses; none shipped", "share": true, "edit": true },
+    { "id": "tezcatl.local_env", "provider": "tezcatl", "file": "local.env", "xdg": "$XDG_CONFIG_HOME/tezcatl/local.env",
+      "desc": "this machine's environment variables for the relay (TEZCATL_FS_ROOT, TEZCATL_TERM_DIR, the database's account): read when it starts. Not to be shared", "share": false, "edit": true },
+    { "id": "tezcatl.constituent", "provider": "tezcatl", "file": "constituent.json", "xdg": "$XDG_CONFIG_HOME/tezcatl/constituent.json",
+      "desc": "this table: your rows (cons add) and the cells you changed (cons edit)", "share": false, "edit": false }
+  ]
+}

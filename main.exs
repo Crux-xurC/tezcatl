@@ -27,6 +27,7 @@ Code.require_file("lib/relay/windows_handler.exs", __DIR__)
 Code.require_file("lib/relay/fs_validate.exs", __DIR__)
 Code.require_file("lib/relay/fs_handler.exs", __DIR__)
 Code.require_file("lib/relay/env_handler.exs", __DIR__)
+Code.require_file("lib/relay/constituent_handler.exs", __DIR__)
 Code.require_file("lib/relay/mirror.exs", __DIR__)
 Code.require_file("lib/relay/juncture.exs", __DIR__)
 Code.require_file("lib/relay/id_pool.exs", __DIR__)
@@ -108,6 +109,8 @@ dispatch =
        {"/fs/clone", FsHandler, []},
        {"/env", EnvHandler, []},
        {"/env/reload", EnvHandler, []},
+       {"/constituent", ConstituentHandler, []},
+       {"/constituent/:op", ConstituentHandler, []},
        {"/mirror", MirrorHandler, []},
        {"/mirror/list", MirrorHandler, []},
        {"/mirror/close", MirrorHandler, []},

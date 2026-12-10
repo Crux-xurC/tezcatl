@@ -8,3 +8,4 @@ Kinds of table declared as data (D-matrix-raw, `lib/xipe/matrix-kinds.js`): `mat
 | Kind | What |
 |---|---|
 | `cards` | Xipe Totec's functions with their node ids (`card/list`); `radar` says "(node ids)" |
+| `constituent` | the settings files of the tools you use, from the relay (`/constituent`; D-constituent): the `constituent` panel; `radar` says "(constituent ids)" for `cons open @` |

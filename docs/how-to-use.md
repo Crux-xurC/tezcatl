@@ -1010,6 +1010,25 @@ In the work place `~work/` (`$XDG_STATE_HOME/tezcatl/work`, outside every projec
 `dict.json` (the dictionary) — `dataFile` in `list_kinds/slots.json` / `list_kinds/dict.json` names another file (a path from the FS
 root, e.g. to keep it in a project's git). Tasks are notes' tables and their books (`~work/books/`).
 
+### All the settings files in one table (`constituent`, `cons`)
+
+The settings files of the tools you use — tezcatl's above, and any you add (`~/.config/nvim/init.lua`, Emacs' `init.el`, witness'
+`applications.json` and works, Citlalpol's `access.json` …) — as one table, so that they are found and opened from one place
+([D-constituent](files/lib-relay-constituent.exs.md#d-constituent)). In a frame:
+
+| Line | What |
+|---|---|
+| `cons` | the `constituent` panel (the table); one already here is read again |
+| `cons look <id> <column>` | one cell, asked through the intent `constituent.look` (needs an input panel: it runs the intents) — a column by name or number: 1 `id`, 2 `provider`, 3 `file`, 4 `xdg` (where mict's packages look), 5 `path` (yours, when you moved it), 6 `desc` (the author's description), 7 `state` (`own` / `shipped` / `missing`), 8 `share` (may it be handed to a sharing tool), 9 `edit` (may tezcatl write it) |
+| `cons view <id>` | the file in a `code_editor` of its own, read only |
+| `cons open <id>` | `edit` asked first (the same intent); `true`: the file in a `code_editor` to edit. A shipped default (`state` `shipped`) is copied to its place first, and your copy then replaces it whole |
+| `cons edit <id> <column> [<value>]` | one cell (`path desc share edit`; of a row you added also `provider file xdg`); with no value a `code_vi_minimum` holds its text, `:m` sends it |
+| `cons add <path>` | a row for a file: `~/…`, `$XDG_CONFIG_HOME/…` (`$XDG_DATA_HOME`, `$XDG_STATE_HOME`), or absolute. Not editable until `cons edit <id> edit true` |
+
+`v` on rows, then `radar`, then `cons open @` opens the one selected. Your rows and the cells you changed are in
+`~/.config/tezcatl/constituent.json`; tezcatl's own rows are shipped (`constituent.json`). The files are reached as `~cons/<id>/<file>`,
+outside the root of files too, and only those the table names; the relay writes one only when its `edit` is `true`.
+
 Main environment variables: `TEZCATL_FS_ROOT` (the root of files; default: the home directory), `TEZCATL_CONFIG_DIR` (your settings), `TEZCATL_TERM_DIR` (where a terminal starts; default: the root of files), `TEZCATL_RELAY_PORT`, `TEZCATL_ALLOWED_ORIGINS` (opened on other
 ports), `TEZCATL_MIRROR_DIR`, `TEZCATL_WORK_DIR`, `XIPE_TOTEC_PORT`, `XIPE_TOTEC_LSP=off` (scan without a language server).
 
