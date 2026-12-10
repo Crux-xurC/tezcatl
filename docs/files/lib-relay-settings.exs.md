@@ -20,7 +20,7 @@ tree skin's slots in `~work/` since 2026-12-01). What a person keeps is now look
 | A settings file the relay reads (`backends.json`, `<backend>.json` such as `xipe.json` or `witness.json`, `lsp.json`, `project_env.json`) | the config directory, else the relay's directory (its cwd: the shipped one) |
 | `local/` (a person's skins, thema, docks, blocks, syntheses, `list_kinds/panels_and_skins.json`), served at `/local/` | the config directory's `local/`, else the tezcatl directory's `local/` |
 | `fonts/` (Senobi Gothic, never distributed), served at `/fonts/` | `$XDG_DATA_HOME/tezcatl/fonts/`, else the tezcatl directory's `fonts/` |
-| `local.env` (this machine's variables), sourced by `nix/t` and the dev shell | the config directory's, else the tezcatl directory's |
+| `local.env` (this machine's variables), sourced by `nix/t`, `nix/db` and the dev shell | the config directory's, else the tezcatl directory's |
 | The FS root | `TEZCATL_FS_ROOT`, else **the home directory** (was: the relay's directory) |
 
 The config directory is `$TEZCATL_CONFIG_DIR`, else `$XDG_CONFIG_HOME/tezcatl`, else `~/.config/tezcatl`.
@@ -56,6 +56,6 @@ with a bare `PATH` on ports of its own: the pages, the settings from the config 
 **Not chosen**: a writable copy of the package to run from (the course of 2026-12-01); merging a person's JSON over the shipped one;
 reading settings from the FS root.
 
-**Files**: `lib/relay/settings.exs`, `nix/pages.py`, `nix/t`, `flake.nix` (the package; the dev shell's `local.env`), `main.exs` (`backends.json`),
+**Files**: `lib/relay/settings.exs`, `nix/pages.py`, `nix/t`, `nix/db` (`local.env`), `flake.nix` (the package; the dev shell's `local.env`), `main.exs` (`backends.json`),
 `lib/relay/xipe_socket.exs`, `lib/relay/lsp_socket.exs`, `lib/relay/project_env.exs`, `test/relay/settings_test.exs`,
 `test/e2e/stack.sh`.

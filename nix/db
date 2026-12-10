@@ -23,7 +23,10 @@
 set -u
 
 TEZCATL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [ -f "$TEZCATL_DIR/local.env" ]; then . "$TEZCATL_DIR/local.env"; fi
+# this machine's own settings: the config directory's local.env, else the checkout's (D-read-only-place)
+tezcatl_config="${TEZCATL_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/tezcatl}"
+if [ -f "$tezcatl_config/local.env" ]; then . "$tezcatl_config/local.env"
+elif [ -f "$TEZCATL_DIR/local.env" ]; then . "$TEZCATL_DIR/local.env"; fi
 
 DIR="${TEZCATL_DB_DIR:-$HOME/.local/state/tezcatl/mariadb}"
 PORT="${TEZCATL_DB_PORT:-3307}"
