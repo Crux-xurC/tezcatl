@@ -138,7 +138,10 @@ check(!!await p.waitFor(`${BUS}.conn() === 'open' && ${BUS}.view().runs.some(r =
 const ids = await p.eval(`JSON.stringify(${BUS}.view().runs.map(r => r.run_id))`).then(JSON.parse);
 check(ids.length === 2, 'only the new runs are open (the old witness\'s were ended): ' + ids.join(' '));
 check(!!await p.waitFor(`${LOG}.cells().filter(x => x.state === 'running').length === 2`, 5000), 'the log has the new snapshot\'s runs');
-check(await p.eval(`${BUS}.count()`) > before, 'events go on');
+// the new app waits for go: what it does then comes after the bus reconnected (its first events may have
+// come before, and are only in the snapshot)
+fs.writeFileSync(path.join(dir, 'go'), '');
+check(!!await p.waitFor(`${BUS}.count() > ${before}`, 5000), 'events go on');
 const journal = fs.readdirSync(path.join(dir, 'journal')).map((f) => fs.readFileSync(path.join(dir, 'journal', f), 'utf8')).join('');
 check(/"reason":"witness restarted"/.test(journal), "witness's journal ended the old runs (witness restarted)");
 

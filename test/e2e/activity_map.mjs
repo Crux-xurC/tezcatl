@@ -48,8 +48,21 @@ const app = [
   `exec sleep 600`,
 ].join('\n');
 fs.writeFileSync(path.join(dir, 'applications.json'), JSON.stringify({
-  port: PORT, journal: 'journal', applications: [{ name: 'app', command: ['sh', '-c', app], adapter: 'ndjson' }],
+  port: PORT, journal: 'journal', applications: [{ name: 'app', command: ['sh', '-c', app], adapter: 'ndjson' }], works: ['work_lean.json'],
 }));
+// a work (witness's docs/work.md): its statuses come as flow events when witness tui sets them; here they are
+// set over witness's socket as witness tui does
+fs.writeFileSync(path.join(dir, 'work_lean.json'), JSON.stringify({
+  version: 1, name: 'lean', targets: { a: {} }, flow: { steps: [{ step: 1, target: 'a', msg: 'start' }] },
+}));
+function rpc(method, params) {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(`ws://127.0.0.1:${PORT}/`);
+    ws.onopen = () => ws.send(JSON.stringify({ jsonrpc: '2.0', id: 'e2e', method, params }));
+    ws.onmessage = (m) => { const r = JSON.parse(m.data); if (r.id === 'e2e') { ws.close(); resolve(r); } };
+    ws.onerror = (e) => reject(new Error('witness: ' + (e.message || 'socket error')));
+  });
+}
 
 const O = `http://127.0.0.1:${OUTSIDE}`;
 fs.writeFileSync(path.join(maps, 'flow.svg'), `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 200" onload="parent.window.__hit='svg-onload'">
@@ -58,6 +71,7 @@ fs.writeFileSync(path.join(maps, 'flow.svg'), `<svg xmlns="http://www.w3.org/200
   <rect id="eval" x="20" y="20" width="120" height="60" fill="#555" onclick="parent.window.__hit='onclick'"/>
   <text id="label" x="20" y="110" fill="#ccc">idle</text>
   <circle id="dot" cx="20" cy="160" r="6" fill="#0cf"/>
+  <rect id="step1" x="160" y="20" width="60" height="40" fill="#444"/>
   <path id="route" d="M20 160 L380 160" stroke="#333" fill="none"/>
   <a href="javascript:parent.window.__hit='js-link'"><rect id="link" x="300" y="20" width="40" height="40"/></a>
   <foreignObject x="0" y="0" width="10" height="10"><iframe xmlns="http://www.w3.org/1999/xhtml" src="${O}/fo-iframe"></iframe></foreignObject>
@@ -71,6 +85,8 @@ const rules = (green) => ({
     { when: 'completed:app/eval', effects: [{ target: 'eval', type: 'reset' }, { target: 'label', type: 'reset' }, { target: 'dot', type: 'reset' }, { target: 'eval', type: 'color', value: green, for_ms: 1500 }] },
     { when: 'error:app/*', effects: [{ target: 'ghost', type: 'blink' }] },
     { when: 'running:other/*', effects: [{ target: 'eval', type: 'hide' }] },
+    { when: 'flow:lean/1/doing', effects: [{ target: 'step1', type: 'pulse', color: '#1cc8ff' }] },
+    { when: 'flow:lean/1/done', effects: [{ target: 'step1', type: 'reset' }, { target: 'step1', type: 'color', value: '#22c55e' }] },
   ],
 });
 fs.writeFileSync(path.join(maps, 'activity.json'), JSON.stringify(rules('#22c55e')));
@@ -138,11 +154,26 @@ fs.writeFileSync(path.join(maps, 'activity.json'), JSON.stringify(rules('#ff00ff
 await p.eval(`${F('activity_map')}.contentDocument.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', bubbles: true })); true`);
 check(!!await p.waitFor(`${MAP}.doc() && !!${PIC('#eval')}`, 5000), 'r: the files read again');
 
+console.log('a step of a work (flow events, witness tui)');
+await line('skin add activity_log');
+await p.waitFor(`!!${F('activity_log')}`, 10000);
+const LOG = `${F('activity_log')}.contentWindow.activityLog`;
+const opened = await rpc('work/open', { name: 'lean' });
+check(opened.result && opened.result.opened === true, 'witness opens a listed work by name: ' + JSON.stringify(opened));
+await rpc('flow/status', { work: 'lean', step: 1, status: 'doing' });
+check(!!await p.waitFor(`${PIC('#step1')}.classList.contains('am-pulse')`, 5000), 'flow:lean/1/doing -> its step pulses');
+await rpc('flow/status', { work: 'lean', step: 1, status: 'done' });
+check(!!await p.waitFor(`${PIC('#step1')}.getAttribute('fill') === '#22c55e' && !${PIC('#step1')}.classList.contains('am-pulse')`, 5000), 'flow:lean/1/done -> green');
+check(!!await p.waitFor(`${LOG}.views().includes('flows')`, 5000), 'activity_log: a view of the steps once there are any');
+await p.eval(`${LOG}.turn(1); true`);
+check(await p.eval(`${LOG}.view()`) === 'flows' && await p.eval(`JSON.stringify(${LOG}.cells())`).then((c) => /"work":"lean","step":"1","status":"done","target":"a"/.test(c)), 'its row: lean 1 done a');
+
 console.log('witness restarts');
 fs.rmSync(path.join(dir, 'go'));
 await stopWitness();
 await startWitness();
 check(!!await p.waitFor(`${PIC('#eval')} && ${PIC('#eval')}.classList.contains('am-pulse')`, 20000), 'a new snapshot: the picture shows what runs now');
+check(await p.eval(`${PIC('#step1')}.getAttribute('fill')`) === '#22c55e', 'and the steps\' last statuses (witness keeps them across a restart)');
 
 await wait(800);
 check(await p.eval(`${F('activity_map')}.contentWindow.__hit === undefined && window.__hit === undefined`), 'nothing of the picture ran');

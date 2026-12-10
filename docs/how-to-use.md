@@ -959,7 +959,8 @@ and write `witness.json` beside it (`{".": {"mode": "connect", "host": "127.0.0.
 frame: `skin add activity_bus`, then `skin add activity_log`. The bus line shows whether witness is connected and whether events flow.
 
 - `activity_log` has views, turned with `t` (next) and `T` (previous): **runs** (what is running now, and applications that ended),
-  **terminal** (the applications' output lines, stdout and stderr), and **one view a mirror** (a file an application wrote, its rows by
+  **flows** (once there are any: the status set last of each step of your works in `witness tui`), **terminal** (the applications'
+  output lines, stdout and stderr), and **one view a mirror** (a file an application wrote, its rows by
   their keys; above the table, the file, its time and when witness read it). New lines and rows are added at the bottom; `p` pauses and
   goes on; `/` filters, sorting, colours and `y` as in a matrix
 - `activity_map`: your own picture moved by the events. Draw an SVG (e.g. with Inkscape) and give the objects to move an `id`; write

@@ -29,7 +29,8 @@ write; its protocol is its `docs/protocol.md`) is seen in Tezcatl through panels
   (`activity.ask` → `activity.snapshot {req, snapshot}`, to the asker). It shows only whether events flow; it sends witness nothing but
   `initialize` and `snapshot`
 - **activity_log** — what witness sends as tables (the matrix grid), from the bus of its own skin only, in views turned with `t` / `T`:
-  the runs (open runs, and applications that are not running), the terminal output (source, stream, line), and **one view a mirror**
+  the runs (open runs, and applications that are not running), the **steps of works** (once there are any: the status set last of each
+  step in witness tui, `flow` events — where a person is, 2026-12-10), the terminal output (source, stream, line), and **one view a mirror**
   (its rows by their keys, anything else as one value; above it the file, its time, when witness read it, what was left out). Terminal
   lines and a mirror's appended rows are only added at the bottom (the exception of D-citlalpol-bus, for the same reason); a mirror's
   reset replaces its table. `p` pauses (what comes meanwhile waits, counted). A snapshot (witness restarted, the relay reconnected)

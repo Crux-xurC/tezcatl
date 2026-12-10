@@ -427,6 +427,8 @@
       "desc": "witness's event as it is: lines a managed process wrote (stream stdout / stderr); D-activity.", "filter": "the takers: from an activity_bus among their siblings" },
     { "name": "activity.matrix", "scope": "notice", "from": "activity_bus", "to": "activity_log, activity_map of the same skin", "payload": "{event}",
       "desc": "witness's event as it is: a mirror of a file changed (op reset / append / gone, rows, path, mtime, read_at, truncated): for viewing, never an input; D-activity.", "filter": "the takers: from an activity_bus among their siblings" },
+    { "name": "activity.flow", "scope": "notice", "from": "activity_bus", "to": "activity_log, activity_map of the same skin", "payload": "{event}",
+      "desc": "witness's event as it is: a step of a work was given a status in witness tui (flow:<work>/<step>/<status>; step, status, target) -- where a person is, nothing run; the snapshot's flows hold the last of each step; D-activity.", "filter": "the takers: from an activity_bus among their siblings" },
     { "name": "activity.ask", "scope": "ask", "from": "activity_log, activity_map (on opening, until answered)", "to": "activity_bus of the same skin", "payload": "{req}", "reply": "activity.snapshot",
       "desc": "what the bus keeps, for a panel opened later", "filter": "the bus: from a panel of its own skin" },
     { "name": "activity.snapshot", "scope": "notice", "from": "activity_bus", "to": "the activity panels of the same skin; with req, the asker (to)", "payload": "{snapshot, req?}",

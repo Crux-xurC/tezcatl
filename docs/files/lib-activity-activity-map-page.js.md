@@ -79,12 +79,14 @@ the object is put back as it was before its first effect (all its effects, not o
 | `running:<source>/<step>` | a run starts (a managed process: step `process`; a tool reporting steps: its own step names, which may have `/`) |
 | `completed:<source>/<step>`, `error:<source>/<step>` | it ends (every run ends with one of the two, also when witness restarts) |
 | `terminal:<source>/stdout`, `terminal:<source>/stderr` | the process wrote lines |
-| `matrix:<source>/<mirror>` | a mirrored file changed (or went missing) |
+| `matrix:<source>/<mirror>` | a mirrored file changed (or went missing); a work's target's terminal (witness tui): `matrix:<work>.<target>/pane` |
+| `flow:<work>/<step>/<status>` | a step of a work was given a status in witness tui (`todo`, `doing`, `done`, `stopped`; witness's `docs/work.md`) — e.g. a picture of the flow, a step coloured by its status |
 
 **When rules are applied**: each event as it comes. When the bus (re)connects to witness, a snapshot comes: the picture is put back as
-it was and the rules of the runs open now (`running:…`) are applied again; output, mirrors and ended runs from before are not
-replayed — write rules so that what a running step shows is set by its `running:` rule and taken away by its `completed:` / `error:`
-rules.
+it was and the rules of the runs open now (`running:…`) and of each step's last status (`flow:…`; witness keeps them across its
+restarts) are applied again, in the order they happened; output, mirrors and ended runs from before are not replayed — write rules so
+that what a running step shows is set by its `running:` rule and taken away by its `completed:` / `error:` rules, and so that each
+status of a step sets what it shows (a `reset` first, as a step goes from `doing` to `done`).
 
 **Making the two agree**: `n` shows the ids the rules name that the picture lacks, the rules that never matched, and the last
 addresses no rule matched (copy one into a `when`). `r` reads activity.json and the picture again.

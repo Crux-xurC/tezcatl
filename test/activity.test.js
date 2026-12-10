@@ -155,3 +155,16 @@ test('map: the frame line goes to the panel meant, or adds one', () => {
   assert.equal(h([]).handle('activity_map'), false);
   assert.match(said[said.length - 1], /no path/);
 });
+
+test('flows: the last status of each step of each work, from the snapshot and after; a view of them once there are any', () => {
+  const st = S.create({});
+  st.load({ sequence: 3, flows: [ev(2, { kind: 'flow', source: 'lean', step: 2, status: 'doing', target: 'b', address: 'flow:lean/2/doing' })] });
+  st.apply(ev(4, { kind: 'flow', source: 'lean', step: 1, status: 'done', target: 'a', address: 'flow:lean/1/done' }));
+  st.apply(ev(5, { kind: 'flow', source: 'lean', step: 2, status: 'done', target: 'b', address: 'flow:lean/2/done' }));
+  st.apply(ev(6, { kind: 'flow', source: 'citl', step: 9, status: 'todo', address: 'flow:citl/9/todo' }));
+  const v = st.view();
+  assert.deepEqual(v.flows.map((f) => f.address), ['flow:citl/9/todo', 'flow:lean/1/done', 'flow:lean/2/done']);
+  assert.deepEqual(L.views(v), ['runs', 'flows', 'terminal']);
+  assert.deepEqual(L.flowRows(v)[2], { id: 'flow:lean/2', cells: { work: 'lean', step: '2', status: 'done', target: 'b', since: '12-10 08:22:41' } });
+  assert.equal(L.flowRows(v)[0].cells.target, '');
+});
