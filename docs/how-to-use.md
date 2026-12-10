@@ -957,9 +957,8 @@ the records of the bus of their own skin (without one they say so). The bus line
 output and mirrors of the files they write. To see it here, the relay must know it: add `"witness"` to the relay's `backends.json`
 and write `witness.json` beside it (`{".": {"mode": "connect", "host": "127.0.0.1", "port": 4500}}`), then restart the relay. In a
 frame: `skin add activity_bus`, then `skin add activity_log`. The bus line shows whether witness is connected and whether events flow.
-`skin add witness_set` places the three together as one panel: `witness` (a terminal running `witness tui`, its main), the bus as a
-one-line bar and the log (`syn log`, `syn bus` go inside). `witness` alone is that terminal: `/resume` or `/open <work>` in it chooses a
-work (witness's `docs/work.md`); closing the panel leaves the work's terminals running, and the next `witness` comes back to them.
+`skin add witness` is a terminal running `witness tui`: `/resume` or `/open <work>` in it chooses a work (witness's `docs/work.md`);
+closing the panel leaves the work's terminals running, and the next `witness` comes back to them.
 
 - `activity_log` has views, turned with `t` (next) and `T` (previous): **runs** (what is running now, and applications that ended),
   **flows** (once there are any: the status set last of each step of your works in `witness tui`), **terminal** (the applications'

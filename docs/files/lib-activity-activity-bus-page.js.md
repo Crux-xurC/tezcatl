@@ -35,12 +35,11 @@ write; its protocol is its `docs/protocol.md`) is seen in Tezcatl through panels
   lines and a mirror's appended rows are only added at the bottom (the exception of D-citlalpol-bus, for the same reason); a mirror's
   reset replaces its table. `p` pauses (what comes meanwhile waits, counted). A snapshot (witness restarted, the relay reconnected)
   replaces everything the log had
-- **witness and witness_set** (2026-12-10, crux: like claude and codex, a terminal, but one that can be told apart and placed by a
-  skin). `witness` is `xterm.html?cmd=witness tui` — witness's flow window (a work's steps, the terminal each happens in, switched in
-  tmux; witness's `docs/work.md`). It is a terminal and nothing more: the panel knows no work, the person chooses one inside (`/resume`,
-  `/open`); closing it detaches, the work's terminals stay. `syntheses/witness_set.json` puts it (the main) beside activity_bus (a
-  one-line bar) and activity_log, so the steps' statuses (`flows`) are seen as they are set. activity_map is not in it: it needs its
-  file (`activity_map <path>`), and the frame's line reaches the skin's activity_map panels, not one inside a synthesis
+- **witness** (2026-12-10, crux: like claude and codex, a terminal, but one that can be told apart and placed by a skin). `witness` is
+  `xterm.html?cmd=witness tui` — witness's flow window (a work's steps, the terminal each happens in, switched in tmux; witness's
+  `docs/work.md`). It is a terminal and nothing more: the panel knows no work, the person chooses one inside (`/resume`, `/open`);
+  closing it detaches, the work's terminals stay. A synthesis putting it beside activity_bus and activity_log (`witness_set`) was made
+  and withdrawn the same day (crux: too much combined; the terminal alone is enough — the others are added with `skin add` when wanted)
 - **activity_map** — a picture moved by the events (2026-12-10, crux: the picture and the correspondence are two things a person
   makes, nested in one file). `activity.json` names an SVG (relative to it) and rules: `when`, a pattern of addresses (`*` for any
   run of characters, nothing else special), and effects on objects of the picture by `id` — `color`, `glow`, `pulse`, `blink`, `show`,
