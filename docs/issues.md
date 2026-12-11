@@ -40,6 +40,22 @@ Open:
     lines of one call must be applied together)
   - one row a line through a run_table (below) — possible only if a line is named on the side that does not move: the working tree's
     line numbers when staging (the index moves), HEAD's when unstaging. Not yet tried
+- **A structural query through Emacs' tree-sitter** (proposed 2026-12-07, crux; not examined yet): an intent that asks Emacs' `treesit`
+  for the places in a project's files where given functions are called (for example writing files, starting programs, opening sockets),
+  and answers them as values — file, range, kind, the call's text — for decode_emacs and `result.book`. The browser's Lezer stays for
+  display ([vent-protocol](files/lib-vent-protocol.js.md): syntax trees do not cross the wire; a structural query only Emacs has travels
+  as values). Reading with a parser runs none of the project's code, unlike a language server that builds the project (elixir-ls runs
+  `mix compile`). To examine, in order:
+  1. Whether this Emacs is built with tree-sitter (`(treesit-available-p)`) and which grammars it has: `editor/emacs/flake.nix` has
+     none today (`epkgs` lists websocket, magit, proof-general) — `treesit-grammars.with-grammars` for Elixir first, then the others
+  2. Whether a file can be parsed without visiting it in a mode (`treesit-parser-create` on a temporary buffer), so that no mode hook
+     or `.dir-locals.el` of the project runs; and how long a project of a few hundred files takes (a query longer than 3 s needs `later`:
+     [D-intent-later](files/lib-vent-resolver.js.md#d-intent-later))
+  3. The query per language (`treesit-query-capture`), the list of functions asked for as a param or a file, and what a row is (one
+     call); remote calls written as `apply` or through a variable are not found by a query — said in the answer
+  4. A second query on the same path: per file, the parts outside any function definition (expressions directly under `defmodule`,
+     module attributes, scripts, configuration) — what a table of functions does not show
+  5. An E2E check with a fixture project (`test/e2e/`), on the isolated ports
 - **Chosen rows of a table into a run_table** (proposed 2026-10-21; possible since 2026-10-23 through the database: `v` and `b` in
   decode_emacs, then `run from` an intent whose `sql.load` takes that book — `db.magit-section`): what is not there is the shorter
   way first proposed — `v` then a key putting the chosen rows into the book of the intent's `result.book` (made from the answer's
@@ -180,6 +196,7 @@ the relay's `:4100` (Xipe Totec's `/lsp` then sending one), and the relay's own 
 | Editor keymaps | After [D-code-editor](files/panels-resident-code_editor.html.md#d-code-editor) (keys per keymap, `code.to-input`, `inputLineEx`: done 2026-11-08): the kill-ring bridge for emacs (`@replit/codemirror-emacs` keeps its ring inside — a fork, or a bundle exporting it); codemirror-emacs' own keys (`C-e`, `C-f` …) do not answer CDP's synthetic keys in the E2E (before the change too) — to be tried with a real keyboard; a Kakoune-like keymap (`kak`) | Partly done |
 | Maintainability | Splitting the large files left (`lib/vent/input-panel.js` …); one place to register input-line commands (today six places — [extending.md](extending.md)); a shared relay client for pages (`relay()` is copied in several page scripts); E2E scenarios closing the pages they open | As needed |
 | Settings index | Done 2026-12-10: the `constituent` panel and `cons` ([D-constituent](files/lib-relay-constituent.exs.md#d-constituent)). Left: the other tools declaring their own rows (each package's declaration, e.g. `share/<tool>/constituent.json`, gathered by mict — today a person adds them with `cons add`); the sharing tool (a repository shipped with mict: copies the files of the rows whose `share` is true and places them at their `xdg` on the receiving side, possibly with Nix; rows given by `radar` and `@`) | Main part done |
+| Fonts | The UI face (Senobi Gothic) is bundled as WOFF2 now — about half the TTF bytes, the source TTFs kept beside them for re-subsetting ([lib/core/fonts.css](../lib/core/fonts.css), done 2026-12-01). **Subset one more stage**: the cuts are full Senobi (full JIS, ~2 MB TTF each). Subset to a bounded UI coverage (Latin + kana + the kanji the chrome actually shows) and, with WOFF2, each cut drops to tens–low-hundreds of KB. Glyphs left out fall through to monospace (`font-display: swap`), so the coverage is a deliberate choice — the chrome can show arbitrary Japanese (file names, kill ring, labels). **If a cold load still drags, it is the loading path, not the glyph count** (suspects found 2026-12-01): the page server (`python -m http.server`) sends no `Content-Encoding` (raw bytes on the wire; measured); a page using several weights fetches 400/500/700 separately; and above all **Poca keeps no persistent cache** (in-memory request contexts, cache dir removed on exit — see `~/my_app_no_nix/poca/PROGRESS.md`), so Poca re-fetches cold every launch while an ordinary browser warms via conditional GET (the server does answer 304; measured). Remedies in order: WOFF2 (done) → subset → if still slow, pre-warm or inline the face for Poca, or give Poca a persistent font cache. The terminal (xterm) keeps its own monospace and is out of scope here | WOFF2 done (2026-12-01); subset + path remedies open |
 
 Poca (the browser that opens Tezcatl) is a separate project and not in this list; packaging it is part of tezcatlipoca ("Publishing in two
 layers" above).

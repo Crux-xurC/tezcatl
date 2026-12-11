@@ -14,6 +14,10 @@
 
    Senobi Gothic ships three cuts (Regular / Medium / Bold); the 500 rule
    maps to Medium and 700 to Bold so the browser does not synthesise them.
+   The cuts are bundled as WOFF2 (about half the TTF bytes; the source TTFs
+   are kept beside them under fonts/senobi-gothic-fixed/ for re-subsetting).
+   The page server (python's http.server) sends no Content-Encoding, so the
+   self-compressed WOFF2 is what keeps the face small on the wire.
 
    Without fonts/, local() picks the same family installed on the machine
    (e.g. via the nix profile), before falling back to monospace.
@@ -46,7 +50,7 @@
 
 @font-face {
   font-family: "Senobi Gothic";
-  src: url("../../fonts/senobi-gothic-fixed/Senobi-Gothic-Regular.ttf") format("truetype"),
+  src: url("../../fonts/senobi-gothic-fixed/Senobi-Gothic-Regular.woff2") format("woff2"),
        local("Senobi Gothic Regular"), local("Senobi-Gothic-Regular");
   font-weight: 400;
   font-style: normal;
@@ -54,7 +58,7 @@
 }
 @font-face {
   font-family: "Senobi Gothic";
-  src: url("../../fonts/senobi-gothic-fixed/Senobi-Gothic-Medium.ttf") format("truetype"),
+  src: url("../../fonts/senobi-gothic-fixed/Senobi-Gothic-Medium.woff2") format("woff2"),
        local("Senobi Gothic Medium"), local("Senobi-Gothic-Medium");
   font-weight: 500;
   font-style: normal;
@@ -62,7 +66,7 @@
 }
 @font-face {
   font-family: "Senobi Gothic";
-  src: url("../../fonts/senobi-gothic-fixed/Senobi-Gothic-Bold.ttf") format("truetype"),
+  src: url("../../fonts/senobi-gothic-fixed/Senobi-Gothic-Bold.woff2") format("woff2"),
        local("Senobi Gothic Bold"), local("Senobi-Gothic-Bold");
   font-weight: 700;
   font-style: normal;

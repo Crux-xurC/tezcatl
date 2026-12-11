@@ -11,6 +11,7 @@
   html, body { height: 100%; margin: 0; overflow: hidden; background: var(--cb-bg); color: var(--cb-fg);
                font: 12px/1.5 var(--tz-ui-font, monospace); }
   body { box-sizing: border-box; padding: 3px 8px; display: flex; gap: 1em; align-items: center; white-space: nowrap; }
+  #portrait { width: 32px; height: 32px; object-fit: contain; flex: 0 0 auto; }
   #name { color: var(--cb-on); }
   #citld.up { color: var(--cb-ok); }
   #citld.down { color: var(--cb-ng); }
@@ -20,6 +21,7 @@
 </style>
 </head>
 <body>
+<img id="portrait" src="../../assets/citlalpol.png" alt="Citlalpol">
 <span id="name">citlalpol</span>
 <span id="citld">…</span>
 <span id="flow"></span>

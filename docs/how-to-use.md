@@ -985,6 +985,12 @@ closing the panel leaves the work's terminals running, and the next `witness` co
   [lib/activity/activity-map-page.js](files/lib-activity-activity-map-page.js.md)
 - A mirror is for looking: it may lag the file. Nothing here operates an application — use its own way in
   ([D-activity](files/lib-activity-activity-bus-page.js.md#d-activity))
+- **A work's terminals in one line** (instead of `witness tui`): `witness locate <work> > <path>` writes its steps and how to show each
+  target (a path under the FS root); in the frame `panel locate open <path> [<line>]` adds an xterm a target in that line (each runs
+  `witness pane <work> <target>`, its band says the target and its steps). `panel locate pickup <n>` then shows step n's terminal and
+  makes the others small (their bands stay); `panel locate` lists the steps and where their terminals are; `panel locate sync` reads
+  the list again. A work is shown by `witness tui` or by these, not both (witness refuses). After the window is reloaded the xterms are
+  plain shells: `skin del` them and `open` again ([D-panel-locate](files/lib-skin-locate-commands.js.md#d-panel-locate))
 
 ## 10. Settings files
 
